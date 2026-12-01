@@ -1,5 +1,6 @@
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import ScrollSuave from "./components/motor/ScrollSuave";
 import "./globals.css";
 
 // Optician Sans: carta de Snellen y titulares. Licencia OFL 1.1 (app/fonts/OpticianSans-LICENSE.md).
@@ -37,7 +38,10 @@ export default function RootLayout({ children }) {
       lang="es"
       className={`${opticianSans.variable} ${jetbrainsMono.variable} ${plexSans.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <ScrollSuave />
+        {children}
+      </body>
     </html>
   );
 }

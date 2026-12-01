@@ -36,8 +36,10 @@ Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado d
 
 ### 1. Saltos de enfoque (el motor de toda la web)
 - Cada sección ocupa aproximadamente 1,5 pantallas de scroll.
+- El tramo de enfoque va desde que el bloque asoma por abajo hasta que su borde superior llega a **media pantalla**. Así, cuando lo tienes delante, ya está nítido.
 - Al pasar el **33%, el 66% y el 100%** de ese tramo hay un salto de enfoque: blur aproximado de `9px → 5px → 2px → 0px`.
-- El paso entre niveles es **seco** (un salto rápido de unos 200 ms con un ligero `scale(1.03 → 1)`), no un desenfoque continuo. Esa sensación de cristal que cambia es la firma de la web.
+- El paso entre niveles es **seco** (un salto rápido de unos 200 ms, **sin zoom ni escala**), no un desenfoque continuo. Esa sensación de cristal que cambia es la firma de la web.
+- El enfoque depende **solo de la posición del scroll**. Si el visitante se para, el bloque se queda en el nivel en que esté (no se enfoca solo).
 - Con cada salto baja el contador de graduación.
 - Es **reversible**: si el visitante sube, se vuelve a desenfocar.
 - Implementación prevista: GSAP ScrollTrigger con puntos de anclaje. Debe ser un sistema reutilizable (hook o componente) que usen todas las secciones.
