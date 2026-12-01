@@ -1,21 +1,56 @@
-# Graduando la vista · Portfolio de Belén Cera
+# Portfolio de Belén Cera
 
-Web personal de Belén Cera Blas, desarrolladora Full Stack en Málaga.
-Visitarla es como una revisión en el oculista: todo empieza desenfocado y se enfoca con el scroll.
+Antes de programar fui óptica-optometrista y terapeuta visual durante cinco años. Esta web convierte esa historia en la experiencia.
+
+---
+
+## El concepto
+
+- Todo empieza **desenfocado**.
+- El visitante solo hace scroll. Cada sección entra borrosa y se enfoca.
+- Un **contador de graduación** baja de `−2.50` a `0.00` y hace de barra de progreso.
+- Al final: **20/20 · graduación completada**.
+
+Al lado óptico se suma uno de programadora: un HUD con lecturas tipo instrumento y terminal, y textos que se **descifran** carácter a carácter al enfocarse.
 
 ## Stack
 
-Next.js (App Router) · JavaScript · CSS Modules · GSAP · Lenis
+- **Next.js 16** (App Router) con **JavaScript**
+- **CSS Modules** y variables CSS, sin frameworks de estilos
+- **GSAP**: ScrollTrigger, ScrambleText y SplitText
+- **Lenis** para el scroll suave
 
-## Desarrollo
+## Estructura
+
+```
+app/
+├── components/
+│   ├── sections/        # Portada, Historia, Proyectos, Stack, Experiencia, Contacto
+│   └── EtiquetaSeccion.js
+├── data/contenido.js    # Todos los textos de proyectos, stack y experiencia
+├── fonts/               # Optician Sans y su licencia
+├── globals.css          # Paleta, tipografías y base
+├── layout.js
+└── page.js
+```
+
+## Desarrollo en local
+
+Requiere Node.js 20.9 o superior.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build   # compilación de producción
+npm run lint
 ```
 
-Abre http://localhost:3000.
+## Contacto
+
+- LinkedIn: [linkedin.com/in/belen-cera-blas](https://www.linkedin.com/in/belen-cera-blas)
+- GitHub: [github.com/belencera](https://github.com/belencera)
+- Email: belen_cera@hotmail.com
 
 ## Créditos
 
-Tipografía [Optician Sans](https://github.com/anewtypeofinterference/Optician-Sans), con licencia SIL Open Font License 1.1 (`app/fonts/OpticianSans-LICENSE.md`).
+Optician Sans, creada por ANTI Hamar y Fábio Duarte Martins, con licencia [SIL Open Font License 1.1](app/fonts/OpticianSans-LICENSE.md).
