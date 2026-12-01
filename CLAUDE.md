@@ -1,0 +1,296 @@
+# Portfolio de Belén Cera · «Graduando la vista»
+
+Web personal de presentación de **Belén Cera Blas**, desarrolladora Full Stack en Málaga.
+Público principal: reclutadores y equipos técnicos. También cualquier persona que llegue desde GitHub o LinkedIn.
+
+Este archivo es la fuente de verdad del proyecto. Léelo entero antes de proponer o escribir código.
+
+---
+
+## Cómo trabajamos (importante)
+
+- **Paso a paso.** Nunca generes la web entera de golpe. Una pieza cada vez, y espera mi visto bueno antes de pasar a la siguiente.
+- **Explica antes de programar.** Antes de escribir código, cuéntame en pocas líneas qué vas a hacer y por qué. Estoy aprendiendo y quiero entender cada decisión.
+- **Responde en español.** Comentarios en el código, en español y solo cuando aporten algo.
+- **No cambies el concepto por tu cuenta.** Si algo de este documento no te parece buena idea, dímelo y lo decidimos juntas.
+- **Comprueba lo que haces.** Si tienes Playwright MCP, abre la web, haz capturas y revisa que las animaciones se vean bien antes de darlo por terminado.
+- **Actualiza la sección «Estado del proyecto»** al final de este archivo cuando terminemos una fase.
+
+---
+
+## El concepto
+
+Antes de programar, Belén fue óptica-optometrista y terapeuta visual durante cinco años. La web convierte esa historia en la experiencia: **visitar la web es como una revisión en el oculista.**
+
+- Todo empieza **desenfocado**, como mirar sin gafas.
+- El visitante **solo hace scroll**. Cada sección entra borrosa y se enfoca **en 3 saltos**, como cuando el óptico cambia el cristal del foróptero.
+- Un **contador de graduación** baja de `−2.50` a `0.00` a lo largo de la web y funciona como barra de progreso.
+- Al final, **20/20: «Graduación completada»**.
+
+Además del lado óptico, la web tiene un **toque tech**: estética de instrumento de medida + terminal de programadora.
+Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado de programadora.
+
+---
+
+## Mecánicas clave
+
+### 1. Saltos de enfoque (el motor de toda la web)
+- Cada sección ocupa aproximadamente 1,5 pantallas de scroll.
+- Al pasar el **33%, el 66% y el 100%** de ese tramo hay un salto de enfoque: blur aproximado de `9px → 5px → 2px → 0px`.
+- El paso entre niveles es **seco** (un salto rápido de unos 200 ms con un ligero `scale(1.03 → 1)`), no un desenfoque continuo. Esa sensación de cristal que cambia es la firma de la web.
+- Con cada salto baja el contador de graduación.
+- Es **reversible**: si el visitante sube, se vuelve a desenfocar.
+- Implementación prevista: GSAP ScrollTrigger con puntos de anclaje. Debe ser un sistema reutilizable (hook o componente) que usen todas las secciones.
+
+### 2. Descifrado de letras
+- En cada salto de enfoque, los textos cortos (títulos, carta, HUD) pasan por caracteres aleatorios hasta quedar fijos, como en una terminal.
+- Plugin de GSAP: **ScrambleText**. Juego de caracteres: mayúsculas, números y `#<>/_`.
+- En párrafos largos NO se usa el descifrado: allí el enfoque se aplica **palabra a palabra** o línea a línea con SplitText.
+
+### 3. HUD (lecturas en las esquinas)
+Siempre visible, en tipografía mono y pequeño:
+- Arriba a la izquierda: log tipo terminal (`> init optometry.sys`, `> calibrando foróptero...`, `> listo_`).
+- Arriba a la derecha: `OD −2.50  OI −2.25` / `AX 180° · DP 62mm` / estado (`● desenfocado` en rojo → `● 20/20 enfocado` en verde).
+- Abajo a la izquierda: `MÁLAGA · 36.72°N 4.42°W` / `GET /api/belen 200 OK`.
+- Abajo a la derecha: `scroll ↓ para graduar` / coordenadas del cursor `x 000 · y 000`.
+- Los enlaces de contacto (email, GitHub y LinkedIn) están **siempre visibles** en la parte superior.
+
+### 4. Cursor retícula
+- El cursor nativo se sustituye por una **retícula de instrumento óptico**: un círculo con marcas de graduación cada 15° y cuatro líneas en cruz.
+- Sigue al ratón con un ligero retardo (lerp).
+- Solo en dispositivos con puntero fino (`@media (pointer: fine)`). En el móvil no existe.
+
+### 5. Proyectos en lentes circulares
+- Cada vídeo-demo se muestra **dentro de un círculo**, como visto a través de una lente, con escala de grados alrededor (como el eje del foróptero).
+- El vídeo arranca cuando la lente termina de enfocarse.
+- Debajo, la pregunta del oculista: **«¿Mejor con la 1… o con la 2?»**
+  - **Lente 1 · Ver cómo funciona:** el vídeo-demo.
+  - **Lente 2 · Ver por dentro:** la misma lente «se desmonta» y muestra la arquitectura del proyecto como un diagrama animado, con los pasos iluminándose en verde.
+- Más adelante (opcional): shader de refracción real con Three.js / React Three Fiber.
+
+### 6. Transición entre secciones
+- Opcional: un **parpadeo** (dos párpados que cierran y abren la pantalla) en momentos concretos. No abusar de él.
+
+### 7. Sonido
+- **Pendiente de decidir.** Si se añade: un *tic* suave en cada salto, **apagado por defecto** y activable con un botón del HUD.
+
+---
+
+## Estructura y contenido
+
+Contador de graduación por sección entre paréntesis.
+
+### 0 · Portada (−2.50)
+Carta de Snellen a pantalla completa:
+```
+B
+E L É N
+C E R A
+> FULL_STACK_DEVELOPER
+```
+- Las tres primeras líneas empiezan desenfocadas.
+- **La última línea (`> FULL_STACK_DEVELOPER`) está nítida desde el principio**, en verde. En el oculista siempre hay una línea que sí lees, y así nadie piensa que la web no ha cargado.
+- HUD completo y log de arranque tipo terminal.
+- Indicación `scroll ↓ para graduar`.
+
+### 1 · Historia (−2.00)
+Se enfoca **línea a línea** según el scroll. La frase final es el momento en que la sección termina de enfocarse.
+
+> **Antes de buscar bugs en el código, los buscaba en la visión de mis pacientes.**
+>
+> Grado en Óptica y Optometría. Máster en Terapia Visual. Cinco años en consulta: dos en una óptica y tres en un centro de terapia visual.
+>
+> Me gustaba lo que hacía. Pero había algo que no encajaba: mi sitio estaba en otro lado.
+>
+> La tecnología llevaba toda la vida llamándome. Un día decidí escucharla.
+>
+> Cambié de lente.
+>
+> Empecé de cero con el Grado Superior en Desarrollo de Aplicaciones Web, pero sabía que el título no bastaba. Así que no esperé a terminar: mientras estudiaba, ya construía webs y automatizaciones para empresas reales.
+>
+> Hoy desarrollo de principio a fin: frontend, backend, APIs, datos y automatización. Y no sé estar sin aprender algo nuevo cada día.
+>
+> **Y ahora, por fin, lo veo claro.**
+
+«Cambié de lente» va sola en su línea: es la pausa dramática.
+
+### 2 · Proyectos (−1.50 → −0.75)
+**Título de la sección:** *Todo empieza con un "¿y si?"* (comillas rectas: Optician Sans no tiene « »)
+
+Cada proyecto sigue la misma estructura:
+1. **La pregunta «¿y si…?»** aparece desenfocada y se enfoca.
+2. **Titular y texto.**
+3. **Lente con el vídeo** + «¿Mejor con la 1 o con la 2?».
+4. **Estado en el HUD** y enlaces.
+
+#### ① EYEVT (−1.50)
+- **¿Y si…?** *¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?*
+- **Titular:** Aquí se juntan mis dos vidas.
+- **Texto:** Una app de ejercicios de terapia visual, hecha por alguien que ha estado al otro lado de la consulta.
+- **Stack:** React · Next.js · JavaScript · CSS
+- **HUD:** `STATUS: en desarrollo` · `REPO: privado`
+- **Ver por dentro:** Next.js (interfaz y rutas) → backend propio de control de acceso → ejercicios.
+- **Enlace:** «Código privado. Te lo enseño en una entrevista.»
+
+#### ② On Demand Languages (−1.00)
+- **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
+- **Titular:** Un proyecto real, para alumnos reales.
+- **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
+- **Stack:** JavaScript · Google Apps Script · Google Sheets API
+- **HUD:** `STATUS: en producción`
+- **Ver por dentro (el momento técnico estrella de la web):**
+  `Respuesta del alumno → Apps Script → Google Sheets → PDF generado → correo enviado`
+  Cada paso se ilumina en verde, como una terminal ejecutando un proceso.
+- **Enlace:** https://www.ondemandlanguages.com/
+
+#### ③ Interview Tracker (−0.75)
+- **¿Y si…?** *¿Y si, en vez de buscar la herramienta perfecta, la construyo yo?*
+- **Titular:** No necesitaba otra herramienta. Necesitaba la mía.
+- **Texto:** Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.
+- **Stack:** React · JavaScript · CSS
+- **HUD:** `STATUS: en producción · uso diario`
+- **Ver por dentro:** componentes React → estado de la app → persistencia en localStorage.
+- **Enlaces:** demo https://interview-tracker-omega.vercel.app/ · código https://github.com/belencera/interview-tracker
+- **Nada de chistes sobre buscar empleo.** La web habla desde la seguridad.
+
+### 3 · Stack (−0.50)
+Una carta de Snellen hecha con tecnologías. Cada fila es un área (no un nivel de dominio):
+```
+FRONTEND      React · Next.js · JavaScript · HTML5 · CSS3
+BACKEND       Node.js · Express · Python · APIs REST
+DATOS         SQL · SQLite · Web scraping · Google Sheets API
+AUTOMATIZAR   Google Apps Script · Meta Pixel · Google Analytics
+DESPLEGAR     Git · GitHub · Vercel · Render · Hostinger
+```
+Las filas se enfocan y se descifran una a una.
+
+### 4 · Experiencia (−0.25)
+Estilo **historial de revisiones**: cada trabajo es una ficha con fecha, como las de una consulta.
+- **On Demand Solutions** · Full Stack · Freelance · abr 2025 – ago 2026 · Remoto
+  APIs REST con Node.js y Express; interfaces en JS/HTML/CSS; automatizaciones con Google Sheets API y Apps Script (captura de leads en tiempo real); despliegues en Render y Hostinger; Meta Pixel y Google Analytics.
+- **Zaitec** · Full Stack · Prácticas · mar 2026 – jun 2026 · Remoto
+  Bases de datos SQLite; scripts en Python para extraer y formatear datos públicos; interfaces accesibles con Bootstrap; Kanban en Trello.
+- **Nerva Security** · Full Stack · Voluntariado · may 2025 – jul 2025 · Remoto
+  Interfaz corporativa responsive; estructura modular de rutas y controladores en Node.js; Scrum.
+- **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Grado en Óptica y Optometría. Máster en Terapia Visual.
+
+### 5 · Contacto (0.00 · 20/20)
+- HUD: `● 20/20 enfocado` en verde.
+- `GRADUACIÓN COMPLETADA`
+- Titular grande: **¿Hablamos?**
+- belen_cera@hotmail.com · github.com/belencera · linkedin.com/in/belen-cera-blas
+- **No** poner el teléfono en la web.
+
+---
+
+## Sistema de diseño
+
+### Paleta: el test bicromático
+En optometría, el test duocromo usa rojo y verde. Son los **únicos colores de acento** de la web.
+- **Verde** = enfocado, correcto, activo (recuerda también al verde de una terminal).
+- **Rojo** = desenfocado, pendiente.
+
+Todo se define con **variables CSS** desde el primer día, para añadir el modo claro más adelante sin rehacer nada.
+
+| Variable | Oscuro (por defecto) | Claro (fase final) |
+|---|---|---|
+| `--bg` | `#0E0F0E` | `#F2F0EB` |
+| `--surface` | `#161816` | `#FFFFFF` |
+| `--grid` | `#2C2C2A` | `#DEDCD5` |
+| `--grid-line` | `#1E1F1D` | `#E8E6E0` |
+| `--text` | `#F1EFE8` | `#141514` |
+| `--text-muted` | `#888780` | `#5F5E5A` |
+| `--green` | `#5DCAA5` | `#0F6E56` |
+| `--red` | `#F09595` | `#A32D2D` |
+
+Valores propuestos, ajustables tras verlos en pantalla.
+
+Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como papel milimetrado de un instrumento. `--grid` queda para bordes y separadores.
+
+**Optician Sans** no tiene Ñ, `< >`, `« »` ni `→`: en sus textos usar comillas rectas y evitar la Ñ (caería a JetBrains Mono y se nota).
+
+### Tipografía
+- **Optician Sans:** carta de Snellen, titulares grandes. Es gratuita y está basada en cartas de optotipos reales. Solo tiene mayúsculas.
+- **JetBrains Mono:** HUD, etiquetas, estados, stack, todo lo «técnico».
+- **IBM Plex Sans:** párrafos (historia, descripciones de proyectos).
+- Revisar las licencias y cargar las fuentes con `next/font`.
+
+### Lo que NO queremos (estética típica de IA)
+- Degradados morados o azules, glassmorphism, sombras de colores, glow o neón.
+- La fuente Inter en todo.
+- «Hola, soy Belén 👋», o emojis en la interfaz.
+- Cuadrícula de iconos de tecnologías o barras/porcentajes de habilidades.
+- Tarjetas genéricas de proyecto con imagen + título + botón.
+- Animaciones de fade-up idénticas en todos los elementos.
+
+---
+
+## Stack técnico
+
+- **Next.js** (App Router) con **JavaScript** (no TypeScript).
+- **CSS Modules** + variables CSS globales. Sin Tailwind ni librerías de componentes.
+- **GSAP** con `@gsap/react` (`useGSAP`): ScrollTrigger, ScrambleText y SplitText. Todos los plugins son gratuitos y vienen en el paquete `gsap` de npm.
+- **Lenis** para el scroll suave, sincronizado con ScrollTrigger.
+- **Three.js / React Three Fiber:** solo si hacemos el shader de refracción en las lentes. Cargar de forma diferida.
+- Vídeos de proyectos: **Playwright** (grabación guionizada) + **Remotion** (montaje: cursor, zooms, textos). Proyecto aparte.
+- Despliegue: **Vercel**.
+
+### Skills y herramientas de Claude Code
+- `frontend-design` (oficial de Anthropic): `/plugin install frontend-design@claude-plugins-official`
+- GSAP Skills (oficiales): `npx skills add https://github.com/greensock/gsap-skills`
+- Playwright MCP (para revisar visualmente): `claude mcp add playwright npx @playwright/mcp@latest`
+- Remotion (en la fase de vídeos): `claude plugin marketplace add remotion-dev/claude-code-plugin` y `claude plugin install remotion@remotion`
+
+---
+
+## Vídeos de los proyectos
+
+- Estilo anuncio: cursor suave, zoom donde se hace clic y textos cortos.
+- **Guion (15–25 s, sin sonido, en bucle):**
+  1. El problema (3 s).
+  2. 2 o 3 acciones clave con zoom (12 s).
+  3. El resultado (3 s).
+  4. Cierre: nombre del proyecto y stack (2 s).
+- Formato **MP4/WebM**, nunca GIF. `autoplay muted loop playsinline` + imagen `poster`.
+- Formato cuadrado o circular, para que encaje en la lente.
+
+---
+
+## Requisitos de calidad (no negociables)
+
+- **Texto real en el HTML**, nunca dibujado en un canvas: accesible e indexable.
+- **`prefers-reduced-motion`:** sin saltos, sin descifrado y sin scroll suave. Todo nítido desde el principio.
+- **Móvil:** versión más ligera. Sin retícula, HUD reducido y saltos de enfoque más sencillos.
+- **Rendimiento:** el `filter: blur()` es caro. Aplicarlo a contenedores concretos, no a la página entera, y medirlo. Objetivo: 60 fps en un portátil normal y Lighthouse > 90.
+- **Accesibilidad:** contraste suficiente (también en los estados desenfocados del texto importante), navegación con teclado y `alt`/`aria` donde toque.
+- **SEO básico:** title, description y Open Graph con una imagen de la portada.
+
+---
+
+## Hoja de ruta
+
+1. **Contenido** ✅
+2. **Documento de diseño (este archivo)** ✅
+3. **Montar el proyecto:** Next.js, dependencias, fuentes, variables CSS y estructura de secciones con los textos reales, sin animaciones.
+4. **Construir por piezas:**
+   1. Sistema de saltos de enfoque (el motor).
+   2. Portada: carta, HUD, retícula y arranque tipo terminal.
+   3. Historia, que se enfoca línea a línea.
+   4. Proyectos en lentes + «¿1 o 2?» + «ver por dentro».
+   5. Stack, experiencia y contacto.
+5. **Vídeos de los proyectos** (Playwright + Remotion).
+6. **Pulido:** móvil, reduced motion, rendimiento, modo claro, SEO y despliegue en Vercel.
+
+## Estado del proyecto
+
+- [x] Concepto cerrado
+- [x] Textos cerrados
+- [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
+- [ ] Fase 4 · Construir por piezas ← **siguiente: 4.1 motor de saltos de enfoque**
+- [ ] Fase 5 · Vídeos
+- [ ] Fase 6 · Pulido y despliegue
+
+### Pendiente de decidir
+- Sonido sí o no.
+- Si usamos el parpadeo como transición y en qué momentos.
+- Shader de refracción real en las lentes (fase de pulido).

@@ -1,0 +1,110 @@
+// Contenido de la web. Fuente: CLAUDE.md. Si cambias un texto, cámbialo también allí.
+
+export const proyectos = [
+  {
+    id: "eyevt",
+    numero: "01",
+    graduacion: "−1.50",
+    nombre: "EYEVT",
+    ysi: "¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?",
+    titular: "Aquí se juntan mis dos vidas.",
+    texto:
+      "Una app de ejercicios de terapia visual, hecha por alguien que ha estado al otro lado de la consulta.",
+    stack: ["React", "Next.js", "JavaScript", "CSS"],
+    hud: ["STATUS: en desarrollo", "REPO: privado"],
+    porDentro: ["Next.js (interfaz y rutas)", "Backend propio de control de acceso", "Ejercicios"],
+    enlaces: [],
+    notaEnlace: "Código privado. Te lo enseño en una entrevista.",
+  },
+  {
+    id: "on-demand-languages",
+    numero: "02",
+    graduacion: "−1.00",
+    nombre: "ON DEMAND LANGUAGES",
+    ysi: "¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?",
+    titular: "Un proyecto real, para alumnos reales.",
+    texto:
+      "Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.",
+    stack: ["JavaScript", "Google Apps Script", "Google Sheets API"],
+    hud: ["STATUS: en producción"],
+    porDentro: [
+      "Respuesta del alumno",
+      "Apps Script",
+      "Google Sheets",
+      "PDF generado",
+      "Correo enviado",
+    ],
+    enlaces: [{ texto: "Ver la web", href: "https://www.ondemandlanguages.com/" }],
+  },
+  {
+    id: "interview-tracker",
+    numero: "03",
+    graduacion: "−0.75",
+    nombre: "INTERVIEW TRACKER",
+    ysi: "¿Y si, en vez de buscar la herramienta perfecta, la construyo yo?",
+    titular: "No necesitaba otra herramienta. Necesitaba la mía.",
+    texto:
+      "Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.",
+    stack: ["React", "JavaScript", "CSS"],
+    hud: ["STATUS: en producción · uso diario"],
+    porDentro: ["Componentes React", "Estado de la app", "Persistencia en localStorage"],
+    enlaces: [
+      { texto: "Demo", href: "https://interview-tracker-omega.vercel.app/" },
+      { texto: "Código", href: "https://github.com/belencera/interview-tracker" },
+    ],
+  },
+];
+
+// Cada fila es un área, no un nivel de dominio.
+export const stack = [
+  { area: "FRONTEND", tecnologias: ["React", "Next.js", "JavaScript", "HTML5", "CSS3"] },
+  { area: "BACKEND", tecnologias: ["Node.js", "Express", "Python", "APIs REST"] },
+  { area: "DATOS", tecnologias: ["SQL", "SQLite", "Web scraping", "Google Sheets API"] },
+  { area: "AUTOMATIZAR", tecnologias: ["Google Apps Script", "Meta Pixel", "Google Analytics"] },
+  { area: "DESPLEGAR", tecnologias: ["Git", "GitHub", "Vercel", "Render", "Hostinger"] },
+];
+
+export const experiencia = [
+  {
+    empresa: "On Demand Solutions",
+    rol: "Full Stack",
+    tipo: "Freelance",
+    fechas: "abr 2025 – ago 2026",
+    lugar: "Remoto",
+    detalle:
+      "APIs REST con Node.js y Express; interfaces en JS/HTML/CSS; automatizaciones con Google Sheets API y Apps Script (captura de leads en tiempo real); despliegues en Render y Hostinger; Meta Pixel y Google Analytics.",
+  },
+  {
+    empresa: "Zaitec",
+    rol: "Full Stack",
+    tipo: "Prácticas",
+    fechas: "mar 2026 – jun 2026",
+    lugar: "Remoto",
+    detalle:
+      "Bases de datos SQLite; scripts en Python para extraer y formatear datos públicos; interfaces accesibles con Bootstrap; Kanban en Trello.",
+  },
+  {
+    empresa: "Nerva Security",
+    rol: "Full Stack",
+    tipo: "Voluntariado",
+    fechas: "may 2025 – jul 2025",
+    lugar: "Remoto",
+    detalle:
+      "Interfaz corporativa responsive; estructura modular de rutas y controladores en Node.js; Scrum.",
+  },
+];
+
+export const formacion = [
+  "CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026",
+  "Grado en Óptica y Optometría",
+  "Máster en Terapia Visual",
+];
+
+export const contacto = {
+  email: "belen_cera@hotmail.com",
+  github: { texto: "github.com/belencera", href: "https://github.com/belencera" },
+  linkedin: {
+    texto: "linkedin.com/in/belen-cera-blas",
+    href: "https://www.linkedin.com/in/belen-cera-blas",
+  },
+};

@@ -1,0 +1,55 @@
+.contacto {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 120px 24px;
+  text-align: center;
+}
+
+.estado,
+.completada {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.estado {
+  color: var(--green);
+}
+
+.completada {
+  color: var(--text-muted);
+}
+
+.titular {
+  margin: 16px 0 24px;
+  font-family: var(--ff-display);
+  font-size: clamp(56px, 12vw, 160px);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.enlaces {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--ff-mono);
+  font-size: clamp(14px, 2vw, 18px);
+}
+
+.enlaces a {
+  border-bottom: 1px solid var(--grid);
+  padding-bottom: 2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.enlaces a:hover {
+  color: var(--green);
+  border-color: var(--green);
+}

@@ -1,0 +1,52 @@
+.portada {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vh, 48px);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+/* Carta de Snellen: cada fila más pequeña que la anterior */
+.carta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--ff-display);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.fila1,
+.fila2,
+.fila3 {
+  display: block;
+  /* El espaciado de la carta se hace con CSS, no con espacios en el texto */
+  letter-spacing: 0.35em;
+  /* Compensa el espacio que deja letter-spacing tras la última letra */
+  margin-right: -0.35em;
+}
+
+/* El tamaño depende de lo que sea menor, alto o ancho, para que quepa en el móvil */
+.fila1 { font-size: clamp(72px, min(22vh, 40vw), 220px); }
+.fila2 { font-size: clamp(40px, min(12vh, 18vw), 120px); }
+.fila3 { font-size: clamp(32px, min(8vh, 12vw), 80px); }
+
+.rol {
+  font-family: var(--ff-mono);
+  font-size: clamp(14px, 2vw, 18px);
+  letter-spacing: 0.06em;
+  color: var(--green);
+}
+
+.indicacion {
+  position: absolute;
+  bottom: 32px;
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}

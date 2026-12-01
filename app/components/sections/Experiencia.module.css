@@ -1,0 +1,63 @@
+.experiencia {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: 120px 24px;
+}
+
+.historial {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--grid);
+}
+
+@media (min-width: 900px) {
+  .ficha {
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+  }
+}
+
+.fecha {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.empresa {
+  font-family: var(--ff-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.meta {
+  margin: 4px 0 12px;
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  color: var(--green);
+}
+
+.detalle {
+  max-width: 68ch;
+  font-size: 16px;
+}
+
+.formacion {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+}

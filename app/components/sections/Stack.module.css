@@ -1,0 +1,42 @@
+.stack {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: 120px 24px;
+}
+
+.carta {
+  display: flex;
+  flex-direction: column;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--grid);
+}
+
+@media (min-width: 900px) {
+  .fila {
+    grid-template-columns: 180px 1fr;
+    align-items: baseline;
+    gap: 32px;
+  }
+}
+
+.area {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+/* Mismo tamaño en todas las filas: son áreas, no niveles */
+.tecnologias {
+  font-family: var(--ff-display);
+  font-size: clamp(20px, 2.8vw, 34px);
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
