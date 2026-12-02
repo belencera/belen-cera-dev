@@ -1,0 +1,121 @@
+/* Capa fija sobre la web. No captura el ratón salvo en los enlaces. */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.esquina {
+  position: absolute;
+  white-space: pre; /* respeta los dobles espacios de «OD −2.50  OI −2.25» */
+}
+
+.arribaIzq {
+  top: 20px;
+  left: 24px;
+  color: var(--text-muted);
+}
+
+.arribaDer {
+  top: 20px;
+  right: 24px;
+  text-align: right;
+}
+
+.abajoIzq {
+  bottom: 20px;
+  left: 24px;
+}
+
+.abajoDer {
+  bottom: 20px;
+  right: 24px;
+  text-align: right;
+}
+
+.secundario {
+  color: var(--text-muted);
+}
+
+.verde {
+  color: var(--green);
+}
+
+.rojo {
+  color: var(--red);
+}
+
+/* Cursor de terminal parpadeando tras «> listo» */
+.cursor {
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Enlaces de contacto: arriba en el centro, siempre visibles */
+.contacto {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 24px;
+  pointer-events: auto;
+}
+
+.contacto a {
+  color: var(--text-muted);
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.contacto a:hover,
+.contacto a:focus-visible {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* Las coordenadas solo tienen sentido con ratón */
+@media not (pointer: fine) {
+  .coordenadas {
+    display: none;
+  }
+}
+
+/* Móvil: HUD reducido (enlaces y graduación) */
+@media (max-width: 767px) {
+  .arribaIzq,
+  .abajoIzq,
+  .abajoDer,
+  .arribaDer .secundario {
+    display: none;
+  }
+
+  .contacto {
+    left: 16px;
+    translate: none;
+    gap: 16px;
+  }
+
+  .arribaDer {
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

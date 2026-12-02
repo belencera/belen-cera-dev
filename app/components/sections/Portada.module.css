@@ -42,11 +42,3 @@
   letter-spacing: 0.06em;
   color: var(--green);
 }
-
-.indicacion {
-  position: absolute;
-  bottom: 32px;
-  font-family: var(--ff-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-}

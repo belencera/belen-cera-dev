@@ -19,8 +19,6 @@ export default function Portada() {
 
       {/* Línea siempre nítida: en el oculista siempre hay una que sí lees */}
       <p className={styles.rol}>&gt; FULL_STACK_DEVELOPER</p>
-
-      <p className={styles.indicacion}>scroll ↓ para graduar</p>
     </section>
   );
 }
