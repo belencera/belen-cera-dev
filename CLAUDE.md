@@ -27,7 +27,7 @@ Antes de programar, Belén fue óptica-optometrista y terapeuta visual durante c
 - Un **contador de despliegue** sube de `build 0%` a `build 100%` a lo largo de la web e indica el progreso.
 - Al final, **`200 OK`: «Deploy completado»**.
 
-El contador de graduación (`−2.50` → `0.00`, «desenfocado» → «20/20») se quitó por decisión de Belén: la web es cada vez más tech. Lo óptico queda en la carta, la historia y las lentes. Evitar jerga óptica («foróptero») en los textos.
+El contador de graduación (`−2.50` → `0.00`, «desenfocado» → «20/20») se quitó por decisión de Belén: la web es cada vez más tech. Lo óptico queda en la carta, la historia y el enfoque. Evitar jerga óptica («foróptero») en los textos.
 
 Además del lado óptico, la web tiene un **toque tech**: estética de instrumento de medida + terminal de programadora.
 Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado de programadora.
@@ -64,13 +64,15 @@ En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan
 - Sigue al ratón con un ligero retardo (lerp).
 - Solo en dispositivos con puntero fino (`@media (pointer: fine)`). En el móvil no existe.
 
-### 5. Proyectos en lentes circulares
-- Cada vídeo-demo se muestra **dentro de un círculo**, como visto a través de una lente, con escala de grados alrededor (como el eje del foróptero).
-- El vídeo arranca cuando la lente termina de enfocarse.
-- Debajo, la pregunta del oculista: **«¿Mejor con la 1… o con la 2?»**
-  - **Lente 1 · Ver cómo funciona:** el vídeo-demo.
-  - **Lente 2 · Ver por dentro:** la misma lente «se desmonta» y muestra la arquitectura del proyecto como un diagrama animado, con los pasos iluminándose en verde.
-- Más adelante (opcional): shader de refracción real con Three.js / React Three Fiber.
+### 5. Proyectos como ramas de git
+Una rama de git es un «¿y si pruebo esto?». Las lentes y el «¿Mejor con la 1… o con la 2?» se quitaron por decisión de Belén: no recuperarlos.
+- Una **línea verde (el tronco)** recorre la sección. Cada «¿y si?» es un **nodo** (un cuadrado, como los de la línea de la historia) del que sale una rama hacia su proyecto.
+- **Escritorio:** la pantalla queda fija y el scroll mueve una **cámara en diagonal** por un mapa más grande que la pantalla, **con una parada en cada proyecto** para leerlo. La línea se dibuja con el scroll y cada proyecto llega borroso y se enfoca en 3 saltos.
+- **Móvil y movimiento reducido:** tronco vertical a la izquierda y proyectos uno debajo de otro, sin cámara.
+- Cada proyecto: ventana con la barra del nombre y el **vídeo-demo en 16:10**; debajo, **«por dentro»** en una línea tipo terminal (`A → B → C`) cuyos pasos se iluminan en verde uno a uno; al lado, titular, texto, estado, stack y enlaces.
+- El vídeo arranca cuando el proyecto termina de enfocarse.
+- El tronco termina en un último nodo: **«ver más...»**, que lleva a github.com/belencera.
+- Con el tabulador, la cámara va al enlace enfocado.
 
 ### 6. Transición entre secciones
 - Opcional: un **parpadeo** (dos párpados que cierran y abren la pantalla) en momentos concretos. No abusar de él.
@@ -118,10 +120,12 @@ Se enfoca **frase a frase** según el scroll. Solo la primera frase va en grande
 **Título de la sección:** *Todo empieza con un "¿y si?"* (comillas rectas: Optician Sans no tiene « »)
 
 Cada proyecto sigue la misma estructura:
-1. **La pregunta «¿y si…?»** aparece desenfocada y se enfoca.
-2. **Titular y texto.**
-3. **Lente con el vídeo** + «¿Mejor con la 1 o con la 2?».
-4. **Estado en el HUD** y enlaces.
+1. **La pregunta «¿y si…?»**, en su nodo del tronco.
+2. **Ventana con el vídeo** y, debajo, «por dentro».
+3. **Titular y texto.**
+4. **Estado**, stack y enlaces.
+
+Al final de la sección, el nodo **«ver más...»** a github.com/belencera.
 
 #### ① EYEVT (30 %)
 - **¿Y si…?** *¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?*
@@ -129,7 +133,7 @@ Cada proyecto sigue la misma estructura:
 - **Texto:** Una app de ejercicios de terapia visual, hecha por alguien que ha estado al otro lado de la consulta.
 - **Stack:** React · Next.js · JavaScript · CSS
 - **HUD:** `STATUS: en desarrollo` · `REPO: privado`
-- **Ver por dentro:** Next.js (interfaz y rutas) → backend propio de control de acceso → ejercicios.
+- **Por dentro:** Next.js (interfaz y rutas) → backend propio de control de acceso → ejercicios.
 - **Enlace:** «Código privado. Te lo enseño en una entrevista.»
 
 #### ② On Demand Languages (40 %)
@@ -138,7 +142,7 @@ Cada proyecto sigue la misma estructura:
 - **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
 - **Stack:** JavaScript · Google Apps Script · Google Sheets API
 - **HUD:** `STATUS: en producción`
-- **Ver por dentro (el momento técnico estrella de la web):**
+- **Por dentro (el momento técnico estrella de la web):**
   `Respuesta del alumno → Apps Script → Google Sheets → PDF generado → correo enviado`
   Cada paso se ilumina en verde, como una terminal ejecutando un proceso.
 - **Enlace:** https://www.ondemandlanguages.com/
@@ -149,7 +153,7 @@ Cada proyecto sigue la misma estructura:
 - **Texto:** Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.
 - **Stack:** React · JavaScript · CSS
 - **HUD:** `STATUS: en producción · uso diario`
-- **Ver por dentro:** componentes React → estado de la app → persistencia en localStorage.
+- **Por dentro:** componentes React → estado de la app → persistencia en localStorage.
 - **Enlaces:** demo https://interview-tracker-omega.vercel.app/ · código https://github.com/belencera/interview-tracker
 - **Nada de chistes sobre buscar empleo.** La web habla desde la seguridad.
 
@@ -232,7 +236,6 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - **CSS Modules** + variables CSS globales. Sin Tailwind ni librerías de componentes.
 - **GSAP** con `@gsap/react` (`useGSAP`): ScrollTrigger, ScrambleText y SplitText. Todos los plugins son gratuitos y vienen en el paquete `gsap` de npm.
 - **Lenis** para el scroll suave, sincronizado con ScrollTrigger.
-- **Three.js / React Three Fiber:** solo si hacemos el shader de refracción en las lentes. Cargar de forma diferida.
 - Vídeos de proyectos: **Playwright** (grabación guionizada) + **Remotion** (montaje: cursor, zooms, textos). Proyecto aparte.
 - Despliegue: **Vercel**.
 
@@ -253,7 +256,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
   3. El resultado (3 s).
   4. Cierre: nombre del proyecto y stack (2 s).
 - Formato **MP4/WebM**, nunca GIF. `autoplay muted loop playsinline` + imagen `poster`.
-- Formato cuadrado o circular, para que encaje en la lente.
+- Formato **16:10**, para que encaje en la ventana del proyecto.
 
 ---
 
@@ -277,7 +280,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
    1. Sistema de saltos de enfoque (el motor).
    2. Portada: carta, HUD, retícula y arranque tipo terminal.
    3. Historia, que se enfoca línea a línea.
-   4. Proyectos en lentes + «¿1 o 2?» + «ver por dentro».
+   4. Proyectos como ramas de git: (1) estructura vertical, (2) mapa y cámara en diagonal, (3) animación de la línea, los nodos, el enfoque y «por dentro».
    5. Stack, experiencia y contacto.
 5. **Vídeos de los proyectos** (Playwright + Remotion).
 6. **Pulido:** móvil, reduced motion, rendimiento, modo claro, SEO y despliegue en Vercel.
@@ -287,14 +290,13 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Concepto cerrado
 - [x] Textos cerrados
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
-- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, y 4.3 Historia; el cursor queda para más adelante) ← **siguiente: 4.4 Proyectos**
+- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, y 4.3 Historia; el cursor queda para más adelante. En curso: 4.4 Proyectos, hecha la pieza 1 de estructura) ← **siguiente: 4.4 pieza 2, mapa y cámara**
 - [ ] Fase 5 · Vídeos
 - [ ] Fase 6 · Pulido y despliegue
 
 ### Pendiente de decidir
-- Desenfoque después de la historia: dejarlo como está (de momento), cambiarlo por descifrado o usarlo solo en las lentes.
+- Desenfoque después de la historia: dejarlo como está (de momento), cambiarlo por descifrado o usarlo solo en los proyectos.
 - Cómo hacer que el nombre se lea mejor en la carta de la portada (`BC / BELÉN / CERA` se probó y se descartó).
 - Sonido sí o no.
 - Qué cursor usar (probados y sin decidir: retícula, punto y bloque de terminal). De momento, el del sistema.
 - Si usamos el parpadeo como transición y en qué momentos.
-- Shader de refracción real en las lentes (fase de pulido).
