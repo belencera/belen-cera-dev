@@ -13,7 +13,7 @@
   list-style: none;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
+  gap: 56px;
 }
 
 @media (min-width: 900px) {
@@ -59,8 +59,8 @@
   line-height: 1.6;
 }
 
-/* Cada punto con un guion verde, como una lista en la terminal. La sangría alinea
-   las líneas que se parten con el texto, no con el guion. */
+/* Cada punto con un cuadrado verde, como los nodos de la historia y de proyectos.
+   La sangría alinea las líneas que se parten con el texto, no con el cuadrado. */
 .detalle li {
   position: relative;
   padding-left: 1.4em;
@@ -70,14 +70,15 @@
   margin-top: 4px;
 }
 
+/* Centrado en la primera línea (line-height 1.6 → mitad a 0.8em) */
 .detalle li::before {
-  content: "-";
-  /* Texto alternativo vacío: el lector de pantalla no dice «guion» */
-  content: "-" / "";
+  content: "";
   position: absolute;
   left: 0;
-  font-family: var(--ff-mono);
-  color: var(--green);
+  top: calc(0.8em - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--green);
 }
 
 /* Formación: debajo, la misma forma, más pequeña */

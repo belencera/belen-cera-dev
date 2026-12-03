@@ -170,7 +170,7 @@ Las filas se enfocan y se descifran una a una.
 
 ### 4 · Experiencia (85 %)
 El segundo momento espectacular de la web, después de la historia (entre medias, Proyectos y Stack van con scroll normal):
-- **Diagonal** (escritorio, ≥ 900 px de ancho y ≥ 600 px de alto, sin movimiento reducido): **4 paradas en zigzag** (On Demand a la izquierda, Zaitec a la derecha, Nerva a la izquierda y la formación a la derecha), escalonadas a 0,45 pantallas en vertical para que la siguiente asome por abajo. **Sin pantalla fija:** las paradas suben con el scroll como el resto de la página. **Cada parada entra desde el lado contrario** (25 % del ancho) deslizándose en diagonal mientras se enfoca, y llega a su sitio justo cuando queda nítida (al 75 % de la pantalla, el mismo tramo que el enfoque). Ya en su sitio no se mueve de lado: lo que se está leyendo nunca se desplaza ni se corta.
+- **Diagonal** (escritorio, ≥ 900 px de ancho y ≥ 600 px de alto, sin movimiento reducido): **4 paradas en zigzag** (On Demand a la izquierda, Zaitec a la derecha, Nerva a la izquierda y la formación a la derecha), escalonadas a 0,48 pantallas en vertical para que la siguiente asome por abajo. **Sin pantalla fija:** las paradas suben con el scroll como el resto de la página. **Cada parada entra desde el lado contrario** (25 % del ancho) deslizándose en diagonal mientras se enfoca, y llega a su sitio justo cuando queda nítida (al 75 % de la pantalla, el mismo tramo que el enfoque). Ya en su sitio no se mueve de lado: lo que se está leyendo nunca se desplaza ni se corta.
 - **Descartado, por decisión de Belén:** la pantalla fija con una cámara que recorre un mapa (con pausas, el fondo se movía y el texto no, y desorientaba; sin pausas, la etiqueta fija y los márgenes daban saltos), mover todo el bloque de lado (el trabajo que se lee se desplazaba y se cortaba) y cualquier línea que una las paradas: una en ángulo que bordeaba cada trabajo (lo dejaba «encasillado»), tramos en diagonal (ángulos arbitrarios, puntas flotando) y una línea de hitos fija abajo.
 - Cada parada **se enfoca en 3 saltos** según su posición, como el resto de la web; al quedar nítida, periodo, empresa y rol **se descifran**. El build sube de 70 a 85 % repartido entre las 4 paradas.
 - Cada trabajo, **sin cajas**: línea fina arriba, **siempre verde**, periodo en gris, empresa con Optician Sans, «rol · tipo · modalidad» en verde y el detalle en IBM Plex Sans. La formación, con la misma forma y su línea verde: solo el CFGS de DAW.
@@ -178,7 +178,7 @@ El segundo momento espectacular de la web, después de la historia (entre medias
 - Descartado por decisión de Belén: el guiño de base de datos (consultas SQL y «rows in set»), tablas con celdas, línea de tiempo, carril o pila de fichas, y el formato `git log` (repetía el de Proyectos).
 
 Contenido, en este orden:
-El detalle de cada trabajo va **en lista con guiones** (`-` verde en mono, texto en IBM Plex Sans), puntos cortos sin verbo. No mencionar el test de nivel de On Demand Languages en esta sección (decisión de Belén).
+El detalle de cada trabajo va **en lista con cuadrados verdes** (como los nodos de la historia y de proyectos; texto en IBM Plex Sans), puntos cortos sin verbo. No mencionar el test de nivel de On Demand Languages en esta sección (decisión de Belén).
 - **On Demand Solutions** · Full Stack · Freelance · abr 2025 – ago 2026 · Remoto
   - Backend y APIs REST con Node.js y Express
   - Interfaces web con JavaScript, HTML y CSS

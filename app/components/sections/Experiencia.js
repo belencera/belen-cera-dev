@@ -22,7 +22,7 @@ const PARADAS = experiencia.length + 1;
 // hasta su sitio mientras se enfoca. Ya en su sitio no se mueve de lado: lo que se está
 // leyendo nunca se desplaza. Sin pantalla fija (el texto quieto con el fondo moviéndose
 // desorienta).
-const PASO_Y = 0.45;
+const PASO_Y = 0.48;
 const ENTRADA = 0.25;
 
 // Pantalla ancha y alta, sin movimiento reducido: diagonal. Si no, página normal.
