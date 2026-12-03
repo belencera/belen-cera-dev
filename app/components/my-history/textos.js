@@ -13,7 +13,7 @@ export const HISTORIA = [
       "Grado en Óptica y Optometría. Máster en Terapia Visual. Cinco años en consulta: dos en una óptica y tres en un centro de terapia visual.",
   },
   {
-    hitos: ["¿1 o 2?"],
+    hitos: ["AV 20/20"],
     frase:
       "Me gustaba lo que hacía. Pero había algo que no encajaba: mi sitio estaba en otro lado.",
   },
@@ -32,7 +32,7 @@ export const HISTORIA = [
       "Así que no esperé a terminar: mientras estudiaba, ya construía webs y automatizaciones para empresas reales.",
   },
   {
-    hitos: ["git push", "200 OK"],
+    hitos: ["git push", "while (true) learn()"],
     frase:
       "Hoy desarrollo de principio a fin: frontend, backend, APIs, datos y automatización. Y no sé estar sin aprender algo nuevo cada día.",
   },
