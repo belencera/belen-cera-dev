@@ -29,7 +29,7 @@
   font-family: var(--ff-mono);
   font-size: 12px;
   letter-spacing: 0.12em;
-  color: var(--text-muted);
+  color: var(--green);
 }
 
 /* Mismo tamaño en todas las filas: son áreas, no niveles */
