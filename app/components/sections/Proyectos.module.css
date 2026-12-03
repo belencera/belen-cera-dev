@@ -12,33 +12,115 @@
   text-transform: uppercase;
 }
 
+/* ---------- Tronco: la línea verde que recorre la sección ---------- */
+.tronco {
+  --sangria: 40px; /* distancia del tronco al contenido */
+  --tam-nodo: 14px;
+
+  position: relative;
+  padding-left: var(--sangria);
+}
+
+/* Cada tramo dibuja su trozo de línea; el último acaba en su nodo */
+.proyecto::before,
+.final::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--sangria) * -1);
+  width: 2px;
+  background: var(--green);
+}
+
+.final::before {
+  bottom: auto;
+  height: 0.45em;
+}
+
+/* Commit: un cuadrado sobre el tronco, como en la línea de la historia */
+.nodo {
+  position: absolute;
+  left: calc(var(--sangria) * -1 + 1px - var(--tam-nodo) / 2);
+  top: 0.45em;
+  width: var(--tam-nodo);
+  height: var(--tam-nodo);
+  background: var(--green);
+}
+
 .proyecto {
-  padding: 64px 0 96px;
-  border-top: 1px solid var(--grid);
+  position: relative;
+  padding-bottom: 120px;
 }
 
-.cabecera {
+.ysi {
+  position: relative;
+  max-width: 34ch;
   margin-bottom: 40px;
-  font-family: var(--ff-mono);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-.nombre {
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-}
-
-.cuerpo {
+/* ---------- Rama: el proyecto ---------- */
+.rama {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 56px;
+  gap: 40px;
 }
 
 @media (min-width: 900px) {
-  .cuerpo {
-    grid-template-columns: 1.1fr 1fr;
+  .rama {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 48px;
     align-items: start;
   }
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Ventana de la demo: barra con el nombre y hueco 16:10 para el vídeo */
+.ventana {
+  border: 1px solid var(--grid);
+  background: var(--surface);
+}
+
+.barra {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--grid);
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.hueco {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Por dentro: «A → B → C», en una línea tipo terminal */
+.pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  list-style: none;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.pasos li + li::before {
+  content: "→ ";
 }
 
 .info {
@@ -47,16 +129,9 @@
   gap: 20px;
 }
 
-.ysi {
-  font-size: clamp(20px, 2.4vw, 26px);
-  font-style: italic;
-  line-height: 1.35;
-  color: var(--text-muted);
-}
-
 .titular {
   font-family: var(--ff-display);
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(28px, 3.6vw, 48px);
   line-height: 1.1;
   text-transform: uppercase;
 }
@@ -66,14 +141,14 @@
   font-size: 18px;
 }
 
-.hud,
+.estado,
 .enlaces {
   list-style: none;
 }
 
-.hud {
+.estado {
   font-family: var(--ff-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
 }
 
@@ -90,12 +165,14 @@
   font-size: 14px;
 }
 
-.enlaces a {
+.enlaces a,
+.verMas {
   border-bottom: 1px solid var(--green);
   padding-bottom: 2px;
 }
 
-.enlaces a:hover {
+.enlaces a:hover,
+.verMas:hover {
   color: var(--green);
 }
 
@@ -105,56 +182,38 @@
   color: var(--text-muted);
 }
 
-/* Lente: círculo provisional hasta tener el vídeo */
-.lenteZona {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.lente {
-  width: min(100%, 380px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid var(--grid);
-  background: var(--surface);
-  display: grid;
-  place-items: center;
-  font-family: var(--ff-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.pregunta {
-  font-family: var(--ff-mono);
-  font-size: 14px;
-}
-
-.opciones {
-  display: flex;
-  gap: 32px;
-  font-family: var(--ff-mono);
-  font-size: 12px;
-  text-align: center;
-}
-
-.opciones dt {
-  color: var(--text-muted);
-}
-
-.porDentro {
+/* ---------- Final del tronco: «ver más...» ---------- */
+.final {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  list-style: none;
+  align-items: baseline;
+  gap: 8px 16px;
   font-family: var(--ff-mono);
-  font-size: 12px;
-  color: var(--text-muted);
 }
 
-/* Flechas entre pasos: «A → B → C» */
-.porDentro li + li::before {
-  content: "→ ";
+.verMas {
+  font-size: 20px;
+}
+
+/* Cursor de terminal tras «ver más...» */
+.cursor {
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+.destino {
+  font-size: 13px;
+  color: var(--text-muted);
 }

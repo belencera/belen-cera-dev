@@ -1,4 +1,4 @@
-import { proyectos } from "@/app/data/contenido";
+import { proyectos, contacto } from "@/app/data/contenido";
 import EtiquetaSeccion from "../EtiquetaSeccion";
 import Enfoque from "../motor/Enfoque";
 import styles from "./Proyectos.module.css";
@@ -6,7 +6,12 @@ import styles from "./Proyectos.module.css";
 // Cada proyecto parte del progreso del anterior (el primero, del de la historia)
 const PROGRESO_PREVIO = 20;
 
+// Ramas de git: una línea (el tronco) recorre la sección; de cada «¿y si?»
+// sale una rama que termina en un proyecto. Esta es la versión vertical,
+// la base para móvil y movimiento reducido. La cámara en diagonal va encima.
 export default function Proyectos() {
+  const ultimo = proyectos[proyectos.length - 1].progreso;
+
   return (
     <section className={styles.proyectos} aria-labelledby="proyectos-titulo">
       {/* El título solo se enfoca: no cambia el progreso */}
@@ -17,87 +22,102 @@ export default function Proyectos() {
         </Enfoque>
       </div>
 
-      {proyectos.map((p, i) => (
-        <article
-          key={p.id}
-          className={styles.proyecto}
-          data-seccion={`proyectos/${p.id}`}
-          aria-labelledby={`${p.id}-nombre`}
-        >
-          <Enfoque
-            desde={i === 0 ? PROGRESO_PREVIO : proyectos[i - 1].progreso}
-            hasta={p.progreso}
+      <div className={styles.tronco}>
+        {proyectos.map((p, i) => (
+          <article
+            key={p.id}
+            className={styles.proyecto}
+            data-seccion={`proyectos/${p.id}`}
+            aria-labelledby={`${p.id}-nombre`}
           >
-            <header className={styles.cabecera}>
-              <h3 id={`${p.id}-nombre`} className={styles.nombre}>
-                <span aria-hidden="true">{p.numero}</span> {p.nombre}
-              </h3>
-            </header>
+            <Enfoque
+              desde={i === 0 ? PROGRESO_PREVIO : proyectos[i - 1].progreso}
+              hasta={p.progreso}
+            >
+              {/* El commit del que sale la rama */}
+              <p className={styles.ysi}>
+                <span className={styles.nodo} aria-hidden="true" />
+                {p.ysi}
+              </p>
 
-            <div className={styles.cuerpo}>
-              <div className={styles.info}>
-                <p className={styles.ysi}>{p.ysi}</p>
-                <p className={styles.titular}>{p.titular}</p>
-                <p className={styles.texto}>{p.texto}</p>
+              <div className={styles.rama}>
+                <div className={styles.demo}>
+                  <div className={styles.ventana}>
+                    <h3 id={`${p.id}-nombre`} className={styles.barra}>
+                      {p.nombre}
+                    </h3>
+                    {/* Hueco para el vídeo-demo (fase 5) */}
+                    <div
+                      className={styles.hueco}
+                      role="img"
+                      aria-label={`Demo de ${p.nombre} (próximamente)`}
+                    >
+                      <span aria-hidden="true">vídeo pendiente</span>
+                    </div>
+                  </div>
 
-                <ul className={styles.hud} aria-label="Estado">
-                  {p.hud.map((linea) => (
-                    <li key={linea}>{linea}</li>
-                  ))}
-                </ul>
-
-                <p className={styles.stack}>
-                  <span className="sr-only">Stack: </span>
-                  {p.stack.join(" · ")}
-                </p>
-
-                {p.enlaces.length > 0 ? (
-                  <ul className={styles.enlaces}>
-                    {p.enlaces.map((e) => (
-                      <li key={e.href}>
-                        <a href={e.href} target="_blank" rel="noopener noreferrer">
-                          {e.texto} ↗<span className="sr-only"> (se abre en otra pestaña)</span>
-                        </a>
-                      </li>
+                  <ol className={styles.pasos} aria-label={`Cómo funciona ${p.nombre} por dentro`}>
+                    {p.porDentro.map((paso) => (
+                      <li key={paso}>{paso}</li>
                     ))}
-                  </ul>
-                ) : (
-                  <p className={styles.nota}>{p.notaEnlace}</p>
-                )}
-              </div>
-
-              <div className={styles.lenteZona}>
-                {/* Hueco para el vídeo-demo (pieza 4.4) */}
-                <div
-                  className={styles.lente}
-                  role="img"
-                  aria-label={`Demo de ${p.nombre} (próximamente)`}
-                >
-                  <span>vídeo pendiente</span>
+                  </ol>
                 </div>
 
-                <p className={styles.pregunta}>¿Mejor con la 1… o con la 2?</p>
-                <dl className={styles.opciones}>
-                  <div>
-                    <dt>Lente 1</dt>
-                    <dd>Ver cómo funciona</dd>
-                  </div>
-                  <div>
-                    <dt>Lente 2</dt>
-                    <dd>Ver por dentro</dd>
-                  </div>
-                </dl>
+                <div className={styles.info}>
+                  <p className={styles.titular}>{p.titular}</p>
+                  <p className={styles.texto}>{p.texto}</p>
 
-                <ol className={styles.porDentro} aria-label={`Arquitectura de ${p.nombre}`}>
-                  {p.porDentro.map((paso) => (
-                    <li key={paso}>{paso}</li>
-                  ))}
-                </ol>
+                  <ul className={styles.estado} aria-label="Estado">
+                    {p.hud.map((linea) => (
+                      <li key={linea}>{linea}</li>
+                    ))}
+                  </ul>
+
+                  <p className={styles.stack}>
+                    <span className="sr-only">Stack: </span>
+                    {p.stack.join(" · ")}
+                  </p>
+
+                  {p.enlaces.length > 0 ? (
+                    <ul className={styles.enlaces}>
+                      {p.enlaces.map((e) => (
+                        <li key={e.href}>
+                          <a href={e.href} target="_blank" rel="noopener noreferrer">
+                            {e.texto} ↗
+                            <span className="sr-only"> de {p.nombre} (se abre en otra pestaña)</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className={styles.nota}>{p.notaEnlace}</p>
+                  )}
+                </div>
               </div>
-            </div>
-          </Enfoque>
-        </article>
-      ))}
+            </Enfoque>
+          </article>
+        ))}
+
+        {/* Último nodo: el resto de proyectos, en GitHub. No cambia el progreso */}
+        <Enfoque desde={ultimo} hasta={ultimo} className={styles.final}>
+          <span className={styles.nodo} aria-hidden="true" />
+          <a
+            className={styles.verMas}
+            href={contacto.github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ver más...
+            <span className={styles.cursor} aria-hidden="true">
+              _
+            </span>
+            <span className="sr-only"> proyectos en GitHub (se abre en otra pestaña)</span>
+          </a>
+          <span className={styles.destino} aria-hidden="true">
+            {contacto.github.texto} ↗
+          </span>
+        </Enfoque>
+      </div>
     </section>
   );
 }
