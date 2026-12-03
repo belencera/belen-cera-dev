@@ -236,11 +236,6 @@
     border-bottom: 1px solid var(--grid);
   }
 
-  /* Óptica: marcas de regla graduada */
-  .hito:not([data-tech]) .riel {
-    background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 10%);
-  }
-
   /* Tech: un nodo al principio de cada tramo, como los commits de un repositorio */
   .hito[data-tech] .riel::before {
     content: "";
