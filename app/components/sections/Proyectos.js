@@ -3,19 +3,16 @@ import EtiquetaSeccion from "../EtiquetaSeccion";
 import Enfoque from "../motor/Enfoque";
 import styles from "./Proyectos.module.css";
 
-// "−1.50" → -1.5
-const aNumero = (graduacion) => Number(graduacion.replace("−", "-"));
-
-// La graduación con la que llega cada proyecto es la del anterior (el primero, desde Historia)
-const GRADUACION_PREVIA = -2;
+// Cada proyecto parte del progreso del anterior (el primero, del de la historia)
+const PROGRESO_PREVIO = 20;
 
 export default function Proyectos() {
   return (
     <section className={styles.proyectos} aria-labelledby="proyectos-titulo">
-      {/* El título solo se enfoca: no cambia la graduación */}
+      {/* El título solo se enfoca: no cambia el progreso */}
       <div data-seccion="proyectos">
-        <Enfoque desde={GRADUACION_PREVIA} hasta={GRADUACION_PREVIA}>
-          <EtiquetaSeccion id="proyectos-titulo" numero="02" nombre="PROYECTOS" graduacion="−1.50" />
+        <Enfoque desde={PROGRESO_PREVIO} hasta={PROGRESO_PREVIO}>
+          <EtiquetaSeccion id="proyectos-titulo" numero="02" nombre="PROYECTOS" />
           <p className={styles.titulo}>Todo empieza con un &quot;¿y si?&quot;</p>
         </Enfoque>
       </div>
@@ -25,20 +22,16 @@ export default function Proyectos() {
           key={p.id}
           className={styles.proyecto}
           data-seccion={`proyectos/${p.id}`}
-          data-graduacion={p.graduacion.replace("−", "-")}
           aria-labelledby={`${p.id}-nombre`}
         >
           <Enfoque
-            desde={i === 0 ? GRADUACION_PREVIA : aNumero(proyectos[i - 1].graduacion)}
-            hasta={aNumero(p.graduacion)}
+            desde={i === 0 ? PROGRESO_PREVIO : proyectos[i - 1].progreso}
+            hasta={p.progreso}
           >
             <header className={styles.cabecera}>
               <h3 id={`${p.id}-nombre`} className={styles.nombre}>
                 <span aria-hidden="true">{p.numero}</span> {p.nombre}
               </h3>
-              <span className={styles.graduacion} aria-hidden="true">
-                {p.graduacion}
-              </span>
             </header>
 
             <div className={styles.cuerpo}>

@@ -1,5 +1,4 @@
-// El salto de enfoque: la lógica que comparten los bloques (Enfoque)
-// y las líneas de texto (EnfoqueLineas).
+// El salto de enfoque: la lógica que usan los bloques (Enfoque).
 import { gsap, ScrollTrigger } from "./gsap";
 
 // Desenfoque de cada nivel: 0 = recién entra, 3 = enfocado del todo

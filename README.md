@@ -8,10 +8,10 @@ Antes de programar fui óptica-optometrista y terapeuta visual durante cinco añ
 
 - Todo empieza **desenfocado**.
 - El visitante solo hace scroll. Cada sección entra borrosa y se enfoca.
-- Un **contador de graduación** baja de `−2.50` a `0.00` y hace de barra de progreso.
-- Al final: **20/20 · graduación completada**.
+- Un **contador de despliegue** sube de `build 0%` a `200 OK` e indica el progreso.
+- Al final: **200 OK · deploy completado**.
 
-Al lado óptico se suma uno de programadora: un HUD con lecturas tipo instrumento y terminal, y textos que se **descifran** carácter a carácter al enfocarse.
+Al lado óptico se suma uno de programadora: un HUD tipo terminal, y textos que se **descifran** carácter a carácter al enfocarse.
 
 ## Stack
 
@@ -25,7 +25,10 @@ Al lado óptico se suma uno de programadora: un HUD con lecturas tipo instrument
 ```
 app/
 ├── components/
-│   ├── sections/        # Portada, Historia, Proyectos, Stack, Experiencia, Contacto
+│   ├── hud/             # Lecturas de las esquinas
+│   ├── motor/           # Saltos de enfoque, descifrado y progreso
+│   ├── my-history/      # Portada e historia
+│   ├── sections/        # Carta de la portada, Proyectos, Stack, Experiencia, Contacto
 │   └── EtiquetaSeccion.js
 ├── data/contenido.js    # Todos los textos de proyectos, stack y experiencia
 ├── fonts/               # Optician Sans y su licencia

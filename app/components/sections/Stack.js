@@ -8,11 +8,10 @@ export default function Stack() {
     <section
       className={styles.stack}
       data-seccion="stack"
-      data-graduacion="-0.50"
       aria-labelledby="stack-titulo"
     >
-      <Enfoque desde={-0.75} hasta={-0.5}>
-        <EtiquetaSeccion id="stack-titulo" numero="03" nombre="STACK" graduacion="−0.50" />
+      <Enfoque desde={50} hasta={70}>
+        <EtiquetaSeccion id="stack-titulo" numero="03" nombre="STACK" />
 
         <dl className={styles.carta}>
           {stack.map((fila) => (

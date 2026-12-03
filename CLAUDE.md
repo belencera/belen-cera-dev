@@ -24,8 +24,10 @@ Antes de programar, Belén fue óptica-optometrista y terapeuta visual durante c
 
 - Todo empieza **desenfocado**, como mirar sin gafas.
 - El visitante **solo hace scroll**. Cada sección entra borrosa y se enfoca **en 3 saltos**, como cuando el óptico cambia el cristal del foróptero.
-- Un **contador de graduación** baja de `−2.50` a `0.00` a lo largo de la web y funciona como barra de progreso.
-- Al final, **20/20: «Graduación completada»**.
+- Un **contador de despliegue** sube de `build 0%` a `200 OK` a lo largo de la web e indica el progreso.
+- Al final, **`200 OK`: «Deploy completado»**.
+
+El contador de graduación (`−2.50` → `0.00`, «desenfocado» → «20/20») se quitó por decisión de Belén: la web es cada vez más tech. Lo óptico queda en la carta, la historia y las lentes. Evitar jerga óptica («foróptero») en los textos.
 
 Además del lado óptico, la web tiene un **toque tech**: estética de instrumento de medida + terminal de programadora.
 Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado de programadora.
@@ -40,7 +42,7 @@ Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado d
 - Al pasar el **33%, el 66% y el 100%** de ese tramo hay un salto de enfoque: blur aproximado de `6px → 3px → 1px → 0px` (la portada, que se enfoca sola, usa `9 → 5 → 2 → 0`).
 - El paso entre niveles es **seco** (un salto rápido de unos 200 ms, **sin zoom ni escala**), no un desenfoque continuo. Esa sensación de cristal que cambia es la firma de la web.
 - El enfoque depende **solo de la posición del scroll**. Si el visitante se para, el bloque se queda en el nivel en que esté (no se enfoca solo).
-- Con cada salto baja el contador de graduación.
+- Con cada salto avanza el contador de despliegue (`motor/progreso.js`, de 0 a 100).
 - Es **reversible**: si el visitante sube, se vuelve a desenfocar.
 - Implementación prevista: GSAP ScrollTrigger con puntos de anclaje. Debe ser un sistema reutilizable (hook o componente) que usen todas las secciones.
 
@@ -50,11 +52,11 @@ Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado d
 - En párrafos largos NO se usa el descifrado: allí el enfoque se aplica **palabra a palabra** o línea a línea con SplitText.
 
 ### 3. HUD (lecturas en las esquinas)
-En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan la sección actual (`> historia_`, `> proyectos/eyevt_`…, que se descifra al cambiar), los enlaces y la graduación en una sola línea, sin barra ni borde (se probó y se descartó): el texto se desvanece en el fondo antes de llegar a ellos.
-- Arriba a la izquierda: log tipo terminal (`> init optometry.sys`, `> calibrando foróptero...`, `> listo_`).
-- Arriba a la derecha: `OD −2.50  OI −2.25` / `AX 180° · DP 62mm` / estado (`● desenfocado` en rojo → `● 20/20 enfocado` en verde).
-- Abajo a la izquierda: `MÁLAGA · 36.72°N 4.42°W` / `GET /api/belen 200 OK`.
-- Abajo a la derecha: `scroll ↓ para graduar` / coordenadas del cursor `x 000 · y 000`.
+En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan la sección actual (`> historia_`, `> proyectos/eyevt_`…, que se descifra al cambiar), los enlaces y el build en una sola línea, sin barra ni borde (se probó y se descartó): el texto se desvanece en el fondo antes de llegar a ellos.
+- Arriba a la izquierda: log tipo terminal (`> hola, mundo`, `> cargando portfolio...`, `> listo_`).
+- Arriba a la derecha: `● build N%` en color neutro (en rojo parecería un build fallido) → `● 200 OK` en verde. El número cambia directamente, **sin descifrado**.
+- Abajo a la izquierda: `MÁLAGA · 36.72°N 4.42°W` / `GET /api/belen ...` (la respuesta, `200 OK`, llega en Contacto).
+- Abajo a la derecha: `scroll ↓ para empezar` / coordenadas del cursor `x 000 · y 000`.
 - Los enlaces de contacto (email, GitHub y LinkedIn) están **siempre visibles** en la parte superior.
 
 ### 4. Cursor retícula
@@ -80,9 +82,9 @@ En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan
 
 ## Estructura y contenido
 
-Contador de graduación por sección entre paréntesis.
+Progreso del build al completar cada sección, entre paréntesis.
 
-### 0 · Portada (−2.50)
+### 0 · Portada (0 %)
 Carta de Snellen a pantalla completa:
 ```
 B
@@ -93,10 +95,10 @@ C E R A
 - Las tres primeras líneas empiezan desenfocadas y **se enfocan solas al cargar, sin scroll**: un salto por cada línea del log de arranque (unos 2-3 segundos en total). Es la única sección que no depende del scroll.
 - **La última línea (`> FULL_STACK_DEVELOPER`) está nítida desde el principio**, en verde. En el oculista siempre hay una línea que sí lees, y así nadie piensa que la web no ha cargado.
 - HUD completo y log de arranque tipo terminal.
-- Indicación `scroll ↓ para graduar`.
+- Indicación `scroll ↓ para empezar`.
 
-### 1 · Historia (−2.00)
-Se enfoca **línea a línea** según el scroll.
+### 1 · Historia (20 %)
+Se enfoca **frase a frase** según el scroll. Solo la primera frase va en grande.
 
 > **Antes de buscar bugs en el código, los buscaba en la visión de mis pacientes.**
 >
@@ -112,7 +114,7 @@ Se enfoca **línea a línea** según el scroll.
 
 «Cambié de lente» y «Y ahora, por fin, lo veo claro» se quitaron por decisión de Belén: no recuperarlas.
 
-### 2 · Proyectos (−1.50 → −0.75)
+### 2 · Proyectos (30 → 50 %)
 **Título de la sección:** *Todo empieza con un "¿y si?"* (comillas rectas: Optician Sans no tiene « »)
 
 Cada proyecto sigue la misma estructura:
@@ -121,7 +123,7 @@ Cada proyecto sigue la misma estructura:
 3. **Lente con el vídeo** + «¿Mejor con la 1 o con la 2?».
 4. **Estado en el HUD** y enlaces.
 
-#### ① EYEVT (−1.50)
+#### ① EYEVT (30 %)
 - **¿Y si…?** *¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?*
 - **Titular:** Aquí se juntan mis dos vidas.
 - **Texto:** Una app de ejercicios de terapia visual, hecha por alguien que ha estado al otro lado de la consulta.
@@ -130,7 +132,7 @@ Cada proyecto sigue la misma estructura:
 - **Ver por dentro:** Next.js (interfaz y rutas) → backend propio de control de acceso → ejercicios.
 - **Enlace:** «Código privado. Te lo enseño en una entrevista.»
 
-#### ② On Demand Languages (−1.00)
+#### ② On Demand Languages (40 %)
 - **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
 - **Titular:** Un proyecto real, para alumnos reales.
 - **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
@@ -141,7 +143,7 @@ Cada proyecto sigue la misma estructura:
   Cada paso se ilumina en verde, como una terminal ejecutando un proceso.
 - **Enlace:** https://www.ondemandlanguages.com/
 
-#### ③ Interview Tracker (−0.75)
+#### ③ Interview Tracker (50 %)
 - **¿Y si…?** *¿Y si, en vez de buscar la herramienta perfecta, la construyo yo?*
 - **Titular:** No necesitaba otra herramienta. Necesitaba la mía.
 - **Texto:** Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.
@@ -151,7 +153,7 @@ Cada proyecto sigue la misma estructura:
 - **Enlaces:** demo https://interview-tracker-omega.vercel.app/ · código https://github.com/belencera/interview-tracker
 - **Nada de chistes sobre buscar empleo.** La web habla desde la seguridad.
 
-### 3 · Stack (−0.50)
+### 3 · Stack (70 %)
 Una carta de Snellen hecha con tecnologías. Cada fila es un área (no un nivel de dominio):
 ```
 FRONTEND      React · Next.js · JavaScript · HTML5 · CSS3
@@ -162,7 +164,7 @@ DESPLEGAR     Git · GitHub · Vercel · Render · Hostinger
 ```
 Las filas se enfocan y se descifran una a una.
 
-### 4 · Experiencia (−0.25)
+### 4 · Experiencia (85 %)
 Estilo **historial de revisiones**: cada trabajo es una ficha con fecha, como las de una consulta.
 - **On Demand Solutions** · Full Stack · Freelance · abr 2025 – ago 2026 · Remoto
   APIs REST con Node.js y Express; interfaces en JS/HTML/CSS; automatizaciones con Google Sheets API y Apps Script (captura de leads en tiempo real); despliegues en Render y Hostinger; Meta Pixel y Google Analytics.
@@ -172,9 +174,9 @@ Estilo **historial de revisiones**: cada trabajo es una ficha con fecha, como la
   Interfaz corporativa responsive; estructura modular de rutas y controladores en Node.js; Scrum.
 - **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Grado en Óptica y Optometría. Máster en Terapia Visual.
 
-### 5 · Contacto (0.00 · 20/20)
-- HUD: `● 20/20 enfocado` en verde.
-- `GRADUACIÓN COMPLETADA`
+### 5 · Contacto (100 % · 200 OK)
+- HUD: `● 200 OK` en verde.
+- `DEPLOY COMPLETADO`
 - Titular grande: **¿Hablamos?**
 - belen_cera@hotmail.com · github.com/belencera · linkedin.com/in/belen-cera-blas
 - **No** poner el teléfono en la web.
@@ -289,6 +291,8 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [ ] Fase 6 · Pulido y despliegue
 
 ### Pendiente de decidir
+- Desenfoque después de la historia: dejarlo como está (de momento), cambiarlo por descifrado o usarlo solo en las lentes.
+- Cómo hacer que el nombre se lea mejor en la carta de la portada (`BC / BELÉN / CERA` se probó y se descartó).
 - Sonido sí o no.
 - Qué cursor usar (probados y sin decidir: retícula, punto y bloque de terminal). De momento, el del sistema.
 - Si usamos el parpadeo como transición y en qué momentos.

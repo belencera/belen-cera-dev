@@ -7,12 +7,11 @@ export default function Contacto() {
     <section
       className={styles.contacto}
       data-seccion="contacto"
-      data-graduacion="0.00"
       aria-labelledby="contacto-titulo"
     >
-      <Enfoque desde={-0.25} hasta={0} className={styles.contenido}>
-        <p className={styles.estado}>● 20/20 enfocado</p>
-        <p className={styles.completada}>GRADUACIÓN COMPLETADA</p>
+      <Enfoque desde={85} hasta={100} className={styles.contenido}>
+        <p className={styles.estado}>● 200 OK</p>
+        <p className={styles.completada}>DEPLOY COMPLETADO</p>
 
         <h2 id="contacto-titulo" className={styles.titular}>
           ¿Hablamos?

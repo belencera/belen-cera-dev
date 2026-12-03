@@ -10,7 +10,7 @@ import {
   prefiereMenosMovimiento,
 } from "../motor/gsap";
 import { LOG_ARRANQUE, RETARDO_ARRANQUE, DURACION_LINEA } from "../motor/arranque";
-import { useGraduacion, formatearGraduacion } from "../motor/graduacion";
+import { useProgreso } from "../motor/progreso";
 import Descifrado from "../motor/Descifrado";
 import styles from "./Hud.module.css";
 
@@ -22,9 +22,8 @@ export default function Hud() {
   const coordenadas = useRef(null);
   const [seccion, setSeccion] = useState("listo");
 
-  const od = useGraduacion();
-  const oi = Math.min(0, od + 0.25); // el OI va 0,25 por detrás hasta llegar a 0
-  const enfocado = od === 0;
+  const progreso = Math.round(useProgreso());
+  const desplegado = progreso === 100;
 
   // Log de arranque: cada línea se descifra después de la anterior
   useGSAP(
@@ -120,25 +119,19 @@ export default function Hud() {
       </div>
 
       <div className={`${styles.esquina} ${styles.arribaDer}`} aria-hidden="true">
-        <p>
-          OD <Descifrado texto={formatearGraduacion(od)} />
-          {"  "}OI <Descifrado texto={formatearGraduacion(oi)} />
-        </p>
-        <p className={styles.secundario}>AX 180° · DP 62mm</p>
-        <p className={enfocado ? styles.verde : styles.rojo}>
-          ● <Descifrado texto={enfocado ? "20/20 enfocado" : "desenfocado"} />
+        <p className={desplegado ? styles.verde : undefined}>
+          ● {desplegado ? "200 OK" : `build ${progreso}%`}
         </p>
       </div>
 
       <div className={`${styles.esquina} ${styles.abajoIzq}`} aria-hidden="true">
         <p>MÁLAGA · 36.72°N 4.42°W</p>
-        <p className={styles.secundario}>
-          GET /api/belen <span className={styles.verde}>200 OK</span>
-        </p>
+        {/* La respuesta, 200 OK, llega al final de la web */}
+        <p className={styles.secundario}>GET /api/belen ...</p>
       </div>
 
       <div className={`${styles.esquina} ${styles.abajoDer}`} aria-hidden="true">
-        <p>scroll ↓ para graduar</p>
+        <p>scroll ↓ para empezar</p>
         <p ref={coordenadas} className={`${styles.secundario} ${styles.coordenadas}`}>
           x 000 · y 000
         </p>

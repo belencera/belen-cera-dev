@@ -8,16 +8,10 @@ export default function Experiencia() {
     <section
       className={styles.experiencia}
       data-seccion="experiencia"
-      data-graduacion="-0.25"
       aria-labelledby="experiencia-titulo"
     >
-      <Enfoque desde={-0.5} hasta={-0.25}>
-        <EtiquetaSeccion
-          id="experiencia-titulo"
-          numero="04"
-          nombre="EXPERIENCIA"
-          graduacion="−0.25"
-        />
+      <Enfoque desde={70} hasta={85}>
+        <EtiquetaSeccion id="experiencia-titulo" numero="04" nombre="EXPERIENCIA" />
 
         {/* Historial de revisiones: una ficha por trabajo */}
         <ol className={styles.historial}>
