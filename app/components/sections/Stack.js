@@ -5,7 +5,12 @@ import styles from "./Stack.module.css";
 
 export default function Stack() {
   return (
-    <section className={styles.stack} data-graduacion="-0.50" aria-labelledby="stack-titulo">
+    <section
+      className={styles.stack}
+      data-seccion="stack"
+      data-graduacion="-0.50"
+      aria-labelledby="stack-titulo"
+    >
       <Enfoque desde={-0.75} hasta={-0.5}>
         <EtiquetaSeccion id="stack-titulo" numero="03" nombre="STACK" graduacion="−0.50" />
 

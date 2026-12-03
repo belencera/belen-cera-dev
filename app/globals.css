@@ -51,6 +51,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Al navegar con teclado, lo enfocado no queda bajo el HUD */
+  scroll-padding-top: 104px;
 }
 
 body {

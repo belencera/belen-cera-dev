@@ -67,6 +67,55 @@
   }
 }
 
+/* Fuera de la portada: quedan la sección actual, los enlaces y la graduación, en una línea.
+   El texto de la web se desvanece en el fondo antes de llegar a ellos. */
+.hud::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 112px;
+  background: linear-gradient(var(--bg) 45%, transparent);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hud::before,
+.abajoIzq,
+.abajoDer {
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+.hud[data-fuera-portada]::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hud[data-fuera-portada] :is(.abajoIzq, .abajoDer) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* El log deja su sitio a la sección actual: «> historia_» */
+.hud:not([data-fuera-portada]) .seccion,
+.hud[data-fuera-portada] .arribaIzq p:not(.seccion) {
+  display: none;
+}
+
+/* La graduación pasa de tres líneas a una: ● estado   OD   OI */
+@media (min-width: 768px) {
+  .hud[data-fuera-portada] .arribaDer {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 24px;
+  }
+
+  .hud[data-fuera-portada] .arribaDer .secundario {
+    display: none;
+  }
+}
+
 /* Enlaces de contacto: arriba en el centro, siempre visibles */
 .contacto {
   position: absolute;
@@ -120,6 +169,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hud::before,
+  .abajoIzq,
+  .abajoDer {
+    transition: none;
+  }
+
   .cursor {
     animation: none;
   }

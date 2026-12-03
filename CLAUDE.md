@@ -50,7 +50,7 @@ Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado d
 - En párrafos largos NO se usa el descifrado: allí el enfoque se aplica **palabra a palabra** o línea a línea con SplitText.
 
 ### 3. HUD (lecturas en las esquinas)
-Siempre visible, en tipografía mono y pequeño:
+En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan la sección actual (`> historia_`, `> proyectos/eyevt_`…, que se descifra al cambiar), los enlaces y la graduación en una sola línea, sin barra ni borde (se probó y se descartó): el texto se desvanece en el fondo antes de llegar a ellos.
 - Arriba a la izquierda: log tipo terminal (`> init optometry.sys`, `> calibrando foróptero...`, `> listo_`).
 - Arriba a la derecha: `OD −2.50  OI −2.25` / `AX 180° · DP 62mm` / estado (`● desenfocado` en rojo → `● 20/20 enfocado` en verde).
 - Abajo a la izquierda: `MÁLAGA · 36.72°N 4.42°W` / `GET /api/belen 200 OK`.

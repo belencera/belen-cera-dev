@@ -4,7 +4,12 @@ import styles from "./Historia.module.css";
 
 export default function Historia() {
   return (
-    <section className={styles.historia} data-graduacion="-2.00" aria-labelledby="historia-titulo">
+    <section
+      className={styles.historia}
+      data-seccion="historia"
+      data-graduacion="-2.00"
+      aria-labelledby="historia-titulo"
+    >
       <EnfoqueLineas desde={-2.5} hasta={-2}>
         <div data-entero>
           <EtiquetaSeccion id="historia-titulo" numero="01" nombre="HISTORIA" graduacion="−2.00" />

@@ -7,6 +7,7 @@ export default function Experiencia() {
   return (
     <section
       className={styles.experiencia}
+      data-seccion="experiencia"
       data-graduacion="-0.25"
       aria-labelledby="experiencia-titulo"
     >

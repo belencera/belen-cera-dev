@@ -4,7 +4,12 @@ import styles from "./Contacto.module.css";
 
 export default function Contacto() {
   return (
-    <section className={styles.contacto} data-graduacion="0.00" aria-labelledby="contacto-titulo">
+    <section
+      className={styles.contacto}
+      data-seccion="contacto"
+      data-graduacion="0.00"
+      aria-labelledby="contacto-titulo"
+    >
       <Enfoque desde={-0.25} hasta={0} className={styles.contenido}>
         <p className={styles.estado}>● 20/20 enfocado</p>
         <p className={styles.completada}>GRADUACIÓN COMPLETADA</p>

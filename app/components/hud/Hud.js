@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contacto } from "@/app/data/contenido";
 import {
   gsap,
+  ScrollTrigger,
   useGSAP,
   CARACTERES_DESCIFRADO,
   prefiereMenosMovimiento,
@@ -19,6 +20,7 @@ const cifras = (n) => String(Math.round(n)).padStart(3, "0");
 export default function Hud() {
   const raiz = useRef(null);
   const coordenadas = useRef(null);
+  const [seccion, setSeccion] = useState("listo");
 
   const od = useGraduacion();
   const oi = Math.min(0, od + 0.25); // el OI va 0,25 por detrás hasta llegar a 0
@@ -42,6 +44,29 @@ export default function Hud() {
         });
       });
       tl.set(cursor, { autoAlpha: 1 });
+    },
+    { scope: raiz },
+  );
+
+  // Al salir de la portada se esconden las lecturas de abajo, el log deja paso a la
+  // sección actual y aparece un velo arriba, para que el texto no se mezcle con el HUD
+  useGSAP(
+    () => {
+      ScrollTrigger.create({
+        start: () => window.innerHeight * 0.3,
+        end: 999999, // activo hasta el final de la página
+        onToggle: (self) => raiz.current.toggleAttribute("data-fuera-portada", self.isActive),
+      });
+
+      // La sección actual es la que cruza el centro de la pantalla
+      document.querySelectorAll("[data-seccion]").forEach((el) => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top center",
+          end: "bottom center",
+          onToggle: (self) => self.isActive && setSeccion(el.dataset.seccion),
+        });
+      });
     },
     { scope: raiz },
   );
@@ -88,6 +113,10 @@ export default function Hud() {
             {i === LOG_ARRANQUE.length - 1 && <span className={styles.cursor}>_</span>}
           </p>
         ))}
+        <p className={styles.seccion}>
+          &gt; <Descifrado texto={seccion} duracion={0.25} />
+          <span className={styles.cursor}>_</span>
+        </p>
       </div>
 
       <div className={`${styles.esquina} ${styles.arribaDer}`} aria-hidden="true">

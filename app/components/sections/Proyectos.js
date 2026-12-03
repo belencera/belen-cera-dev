@@ -13,15 +13,18 @@ export default function Proyectos() {
   return (
     <section className={styles.proyectos} aria-labelledby="proyectos-titulo">
       {/* El título solo se enfoca: no cambia la graduación */}
-      <Enfoque desde={GRADUACION_PREVIA} hasta={GRADUACION_PREVIA}>
-        <EtiquetaSeccion id="proyectos-titulo" numero="02" nombre="PROYECTOS" graduacion="−1.50" />
-        <p className={styles.titulo}>Todo empieza con un &quot;¿y si?&quot;</p>
-      </Enfoque>
+      <div data-seccion="proyectos">
+        <Enfoque desde={GRADUACION_PREVIA} hasta={GRADUACION_PREVIA}>
+          <EtiquetaSeccion id="proyectos-titulo" numero="02" nombre="PROYECTOS" graduacion="−1.50" />
+          <p className={styles.titulo}>Todo empieza con un &quot;¿y si?&quot;</p>
+        </Enfoque>
+      </div>
 
       {proyectos.map((p, i) => (
         <article
           key={p.id}
           className={styles.proyecto}
+          data-seccion={`proyectos/${p.id}`}
           data-graduacion={p.graduacion.replace("−", "-")}
           aria-labelledby={`${p.id}-nombre`}
         >
