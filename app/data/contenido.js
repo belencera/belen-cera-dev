@@ -95,11 +95,12 @@ export const experiencia = [
   },
 ];
 
-export const formacion = [
-  "CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026",
-  "Grado en Óptica y Optometría",
-  "Máster en Terapia Visual",
-];
+// En Experiencia solo va la formación tech; lo óptico ya lo cuenta la historia.
+export const formacion = {
+  ciclo: "CFGS Desarrollo de Aplicaciones Web",
+  centro: "MEDAC Málaga",
+  periodo: "2024 – 2026",
+};
 
 export const contacto = {
   email: "belen_cera@hotmail.com",

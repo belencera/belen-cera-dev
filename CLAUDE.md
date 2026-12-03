@@ -169,14 +169,21 @@ DESPLEGAR     Git · GitHub · Vercel · Render · Hostinger
 Las filas se enfocan y se descifran una a una.
 
 ### 4 · Experiencia (85 %)
-Estilo **historial de revisiones**: cada trabajo es una ficha con fecha, como las de una consulta.
+El segundo momento espectacular de la web, después de la historia (entre medias, Proyectos y Stack van con scroll normal):
+- **Cámara en diagonal** (escritorio, ≥ 900 px de ancho y ≥ 600 px de alto, sin movimiento reducido): la pantalla queda fija y el scroll baja por un mapa en zigzag con **4 paradas** (On Demand a la izquierda, Zaitec a la derecha, Nerva a la izquierda y la formación a la derecha). Paradas cortas: 0,25 pantallas quieta y 0,6 de viaje. **Paradas cercanas** para que todo se sienta conectado: cada una a 0,45 pantallas de la anterior en vertical y un 25 % de ancho en horizontal, así la siguiente asoma borrosa por abajo y la anterior se va por arriba. Una línea verde tenue (como la de la historia) une las paradas y cruza por debajo del texto, nunca encima.
+- Cada parada llega borrosa y **se enfoca en 3 saltos mientras la cámara viaja hacia ella**; al quedar nítida, periodo, empresa y rol **se descifran**. El build sube de 70 a 85 % repartido entre las 4 paradas.
+- Cada trabajo, **sin cajas**: línea fina arriba (verde al pasar el ratón), periodo en gris, empresa con Optician Sans, «rol · tipo · modalidad» en verde y el detalle en IBM Plex Sans. La formación, con la misma forma: solo el CFGS de DAW.
+- **Página normal** (móvil, pantallas bajas o movimiento reducido): 3 trabajos en columnas (en móvil, uno debajo de otro) y la formación debajo; cada uno se enfoca según su posición.
+- Descartado por decisión de Belén: el guiño de base de datos (consultas SQL y «rows in set»), tablas con celdas, línea de tiempo, carril o pila de fichas, y el formato `git log` (repetía el de Proyectos).
+
+Contenido, en este orden:
 - **On Demand Solutions** · Full Stack · Freelance · abr 2025 – ago 2026 · Remoto
   APIs REST con Node.js y Express; interfaces en JS/HTML/CSS; automatizaciones con Google Sheets API y Apps Script (captura de leads en tiempo real); despliegues en Render y Hostinger; Meta Pixel y Google Analytics.
 - **Zaitec** · Full Stack · Prácticas · mar 2026 – jun 2026 · Remoto
   Bases de datos SQLite; scripts en Python para extraer y formatear datos públicos; interfaces accesibles con Bootstrap; Kanban en Trello.
 - **Nerva Security** · Full Stack · Voluntariado · may 2025 – jul 2025 · Remoto
   Interfaz corporativa responsive; estructura modular de rutas y controladores en Node.js; Scrum.
-- **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Grado en Óptica y Optometría. Máster en Terapia Visual.
+- **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Nada de óptica en esta sección: el Grado y el Máster ya los cuenta la historia.
 
 ### 5 · Contacto (100 % · 200 OK)
 - HUD: `● build 100%`.

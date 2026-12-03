@@ -4,60 +4,181 @@
   padding: 120px 24px;
 }
 
-.historial {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+/* ==========================================================
+   Base: página normal (móvil, pantallas bajas y movimiento reducido)
+   Tres trabajos en columnas y la formación debajo.
+   ========================================================== */
+
+/* En la página normal la línea es de la cámara: no se ve */
+.linea {
+  display: none;
 }
 
-.ficha {
+.trabajos {
+  list-style: none;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 28px;
-  background: var(--surface);
-  border: 1px solid var(--grid);
+  gap: 48px;
 }
 
 @media (min-width: 900px) {
-  .ficha {
-    grid-template-columns: 200px 1fr;
-    gap: 32px;
+  .trabajos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 72px;
+    align-items: start;
   }
 }
 
-.fecha {
+.trabajo {
+  padding-top: 20px;
+  border-top: 1px solid var(--grid);
+  transition: border-color 0.15s;
+}
+
+.trabajo:hover {
+  border-top-color: var(--green);
+}
+
+.periodo {
   font-family: var(--ff-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .empresa {
+  margin: 10px 0;
   font-family: var(--ff-display);
-  font-size: 24px;
+  font-size: clamp(22px, 2.2vw, 26px);
   font-weight: 400;
-  letter-spacing: 0.04em;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .meta {
-  margin: 4px 0 12px;
   font-family: var(--ff-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
 }
 
 .detalle {
-  max-width: 68ch;
+  margin-top: 14px;
   font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Formación: debajo, la misma forma, más pequeña */
+.paradaFormacion {
+  margin-top: 80px;
 }
 
 .formacion {
-  list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--grid);
+}
+
+.ciclo {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================
+   Cámara: pantalla fija y un mapa en zigzag que baja en diagonal.
+   Misma condición que CAMARA en Experiencia.js.
+   ========================================================== */
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  /* A sangre: la escena ocupa todo el ancho aunque la sección tenga margen */
+  .escena {
+    position: relative;
+    width: 100vw;
+    height: calc((var(--duracion) + 1) * 100vh);
+    margin-left: calc(50% - 50vw);
+  }
+
+  .escenario {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .mapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc((1 + var(--zigzag)) * 100vw);
+    height: calc(((var(--paradas) - 1) * var(--paso-y) + 1) * 100vh);
+    will-change: transform;
+  }
+
+  /* La línea entre paradas: verde y tenue, como la de la historia */
+  .linea {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  .trabajos {
+    display: block;
+  }
+
+  /* Cada parada ocupa una pantalla, pero se solapan: cada una empieza --paso-y por
+     debajo de la anterior. Las de la derecha, desplazadas por el zigzag. */
+  .parada {
+    position: absolute;
+    top: calc(var(--i) * var(--paso-y) * 100vh);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 96px 14vw 48px;
+  }
+
+  .parada[data-lado="der"] {
+    left: calc(var(--zigzag) * 100vw);
+    align-items: flex-end;
+  }
+
+  /* Una parada por pantalla: el texto puede ir más grande */
+  .trabajo,
+  .formacion {
+    width: min(600px, 44vw);
+  }
+
+  .empresa {
+    font-size: clamp(30px, 3vw, 40px);
+  }
+
+  .detalle {
+    font-size: 18px;
+  }
+
+  .ciclo {
+    font-size: clamp(24px, 2.4vw, 30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trabajo {
+    transition: none;
+  }
 }
