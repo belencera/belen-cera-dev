@@ -1,7 +1,8 @@
 .stack {
   max-width: var(--ancho-contenido);
   margin: 0 auto;
-  padding: 120px 24px;
+  /* Abajo, menos: con los 120px de arriba de Experiencia sobraba hueco */
+  padding: 120px 24px 40px;
 }
 
 .carta {
