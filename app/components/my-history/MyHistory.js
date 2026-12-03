@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import CartaSnellen from "../sections/CartaSnellen";
 import { gsap, ScrollTrigger, useGSAP } from "../motor/gsap";
-import { registrarBloque, actualizarBloque, eliminarBloque } from "../motor/graduacion";
+import { registrarBloque, actualizarBloque, eliminarBloque } from "../motor/progreso";
 import { HISTORIA, PASO_CAMBIO, FONDO_OPTICA, FONDO_CODIGO } from "./textos";
 import portada from "../sections/Portada.module.css";
 import styles from "./MyHistory.module.css";
@@ -21,6 +21,9 @@ const TRAMO = 0.45;
 // La línea vertical arranca al entrar la frase de PASO_CAMBIO y acaba con la historia,
 // a la vez que la línea de abajo
 const INICIO_CRUCE = PASO_CAMBIO - 0.5;
+
+// Parte del despliegue (en %) que se completa durante la historia
+const PROGRESO_HISTORIA = 20;
 
 // Pantalla ancha y sin movimiento reducido: escena fija. Si no, página vertical normal.
 const ESCENA_FIJA = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
@@ -78,9 +81,7 @@ export default function MyHistory() {
           if (nuevo === actual) return;
           actual = nuevo;
           setPaso(nuevo);
-          // −2.50 → −2.00 en pasos de 0,05
-          const bajada = Math.floor((nuevo / PASOS) * 10) / 10;
-          actualizarBloque(id, nuevo === 0 ? null : -2.5 + 0.5 * bajada);
+          actualizarBloque(id, Math.round((nuevo / PASOS) * PROGRESO_HISTORIA));
         };
 
         ScrollTrigger.create({
@@ -101,7 +102,11 @@ export default function MyHistory() {
 
       // En vertical, la línea cruza durante la segunda mitad de la historia
       mm.add(PAGINA_VERTICAL, () => {
-        const aplicar = (self) => moverLinea(gsap.utils.clamp(0, 1, (self.progress - 0.6) / 0.4));
+        const aplicar = (self) => {
+          moverLinea(gsap.utils.clamp(0, 1, (self.progress - 0.6) / 0.4));
+          // De 5 en 5, para que el HUD no esté cambiando todo el rato
+          actualizarBloque(id, Math.floor(self.progress * 4) * (PROGRESO_HISTORIA / 4));
+        };
         ScrollTrigger.create({
           trigger: recorrido.current,
           start: "top top",
@@ -109,6 +114,8 @@ export default function MyHistory() {
           onUpdate: aplicar,
           onRefresh: aplicar,
         });
+
+        return () => actualizarBloque(id, null);
       });
 
       return () => {
@@ -171,12 +178,12 @@ export default function MyHistory() {
             <span>{dosCifras(visible)}</span> / {dosCifras(PASOS)}
           </p>
 
-          {HISTORIA.map(({ frase }, i) => (
+          {HISTORIA.map(({ frase, destacada }, i) => (
             <p
               key={frase}
               className={styles.frase}
               data-activa={visible === i + 1 || undefined}
-              data-larga={frase.length > 100 || undefined}
+              data-destacada={destacada || undefined}
             >
               {frase}
             </p>

@@ -18,10 +18,6 @@
 }
 
 .cabecera {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
   margin-bottom: 40px;
   font-family: var(--ff-mono);
 }
@@ -30,11 +26,6 @@
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.12em;
-}
-
-.graduacion {
-  font-size: 12px;
-  color: var(--red);
 }
 
 .cuerpo {

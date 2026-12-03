@@ -13,7 +13,7 @@
 
 .esquina {
   position: absolute;
-  white-space: pre; /* respeta los dobles espacios de «OD −2.50  OI −2.25» */
+  white-space: pre;
 }
 
 .arribaIzq {
@@ -48,14 +48,6 @@
   color: var(--text-muted);
 }
 
-.verde {
-  color: var(--green);
-}
-
-.rojo {
-  color: var(--red);
-}
-
 /* Cursor de terminal parpadeando tras «> listo» */
 .cursor {
   animation: parpadeo 1s steps(1) infinite;
@@ -67,7 +59,7 @@
   }
 }
 
-/* Fuera de la portada: quedan la sección actual, los enlaces y la graduación, en una línea.
+/* Fuera de la portada: quedan la sección actual, los enlaces y el build, en una línea.
    El texto de la web se desvanece en el fondo antes de llegar a ellos. */
 .hud::before {
   content: "";
@@ -103,19 +95,6 @@
   display: none;
 }
 
-/* La graduación pasa de tres líneas a una: ● estado   OD   OI */
-@media (min-width: 768px) {
-  .hud[data-fuera-portada] .arribaDer {
-    display: flex;
-    flex-direction: row-reverse;
-    gap: 24px;
-  }
-
-  .hud[data-fuera-portada] .arribaDer .secundario {
-    display: none;
-  }
-}
-
 /* Enlaces de contacto: arriba en el centro, siempre visibles */
 .contacto {
   position: absolute;
@@ -148,12 +127,11 @@
   }
 }
 
-/* Móvil: HUD reducido (enlaces y graduación) */
+/* Móvil: HUD reducido (enlaces y build) */
 @media (max-width: 767px) {
   .arribaIzq,
   .abajoIzq,
-  .abajoDer,
-  .arribaDer .secundario {
+  .abajoDer {
     display: none;
   }
 

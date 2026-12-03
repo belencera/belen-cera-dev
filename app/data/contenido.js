@@ -1,10 +1,11 @@
 // Contenido de la web. Fuente: CLAUDE.md. Si cambias un texto, cámbialo también allí.
+// «progreso» es el % de build que marca el HUD cuando el proyecto queda enfocado.
 
 export const proyectos = [
   {
     id: "eyevt",
     numero: "01",
-    graduacion: "−1.50",
+    progreso: 30,
     nombre: "EYEVT",
     ysi: "¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?",
     titular: "Aquí se juntan mis dos vidas.",
@@ -19,7 +20,7 @@ export const proyectos = [
   {
     id: "on-demand-languages",
     numero: "02",
-    graduacion: "−1.00",
+    progreso: 40,
     nombre: "ON DEMAND LANGUAGES",
     ysi: "¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?",
     titular: "Un proyecto real, para alumnos reales.",
@@ -39,7 +40,7 @@ export const proyectos = [
   {
     id: "interview-tracker",
     numero: "03",
-    graduacion: "−0.75",
+    progreso: 50,
     nombre: "INTERVIEW TRACKER",
     ysi: "¿Y si, en vez de buscar la herramienta perfecta, la construyo yo?",
     titular: "No necesitaba otra herramienta. Necesitaba la mía.",

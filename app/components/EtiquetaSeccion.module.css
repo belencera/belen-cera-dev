@@ -1,8 +1,4 @@
 .etiqueta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
   padding-bottom: 8px;
   margin-bottom: 48px;
   border-bottom: 1px solid var(--grid);
@@ -11,8 +7,4 @@
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--text-muted);
-}
-
-.graduacion {
-  color: var(--red);
 }

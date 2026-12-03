@@ -3,11 +3,11 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "./gsap";
 import { crearSaltos, NIVEL_MAX } from "./saltos";
-import { registrarBloque, actualizarBloque, eliminarBloque } from "./graduacion";
+import { registrarBloque, actualizarBloque, eliminarBloque } from "./progreso";
 
 /**
  * Envuelve un bloque para que se enfoque en 3 saltos según el scroll.
- * - desde / hasta: graduación al empezar y al terminar de enfocarse (p. ej. -2.5 → -2).
+ * - desde / hasta: progreso del despliegue (0-100) al empezar y al terminar de enfocarse (p. ej. 50 → 70).
  * - as: etiqueta HTML del contenedor (div por defecto).
  */
 export default function Enfoque({ desde, hasta, as: Etiqueta = "div", className, children }) {
