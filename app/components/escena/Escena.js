@@ -18,8 +18,9 @@ const HITOS = HISTORIA.flatMap(({ hitos }, i) =>
 // Scroll por frase, en altos de pantalla (0.45 = 45 %). Más bajo, cambian antes.
 const TRAMO = 0.45;
 
-// Frases que tarda la línea vertical en cruzar la pantalla. Arranca al entrar la de PASO_CAMBIO.
-const CRUCE = 3;
+// La línea vertical arranca al entrar la frase de PASO_CAMBIO y acaba con la historia,
+// a la vez que la línea de abajo
+const INICIO_CRUCE = PASO_CAMBIO - 0.5;
 
 // Pantalla ancha y sin movimiento reducido: escena fija. Si no, página vertical normal.
 const ESCENA_FIJA = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
@@ -55,7 +56,7 @@ export default function Escena() {
           const avance = entrada + Math.max(0, scroll - alto) / (alto * TRAMO);
 
           // Línea vertical: 0 % = todo óptica, 100 % = todo código
-          const corte = gsap.utils.clamp(0, 1, (avance - (PASO_CAMBIO - 0.5)) / CRUCE);
+          const corte = gsap.utils.clamp(0, 1, (avance - INICIO_CRUCE) / (PASOS - INICIO_CRUCE));
           escenario.current.style.setProperty("--corte", `${(corte * 100).toFixed(2)}%`);
 
           // Línea de abajo: cada tramo se llena mientras su frase está en pantalla
