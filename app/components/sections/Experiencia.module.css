@@ -54,8 +54,30 @@
 
 .detalle {
   margin-top: 14px;
+  list-style: none;
   font-size: 16px;
   line-height: 1.6;
+}
+
+/* Cada punto con un guion verde, como una lista en la terminal. La sangría alinea
+   las líneas que se parten con el texto, no con el guion. */
+.detalle li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+.detalle li + li {
+  margin-top: 4px;
+}
+
+.detalle li::before {
+  content: "-";
+  /* Texto alternativo vacío: el lector de pantalla no dice «guion» */
+  content: "-" / "";
+  position: absolute;
+  left: 0;
+  font-family: var(--ff-mono);
+  color: var(--green);
 }
 
 /* Formación: debajo, la misma forma, más pequeña */

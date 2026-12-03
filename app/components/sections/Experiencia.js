@@ -151,7 +151,11 @@ export default function Experiencia() {
                   >
                     {t.rol} · {t.tipo} · {t.lugar}
                   </p>
-                  <p className={styles.detalle}>{t.detalle}</p>
+                  <ul className={styles.detalle}>
+                    {t.detalle.map((punto) => (
+                      <li key={punto}>{punto}</li>
+                    ))}
+                  </ul>
                 </div>
               </li>
             ))}

@@ -178,12 +178,22 @@ El segundo momento espectacular de la web, después de la historia (entre medias
 - Descartado por decisión de Belén: el guiño de base de datos (consultas SQL y «rows in set»), tablas con celdas, línea de tiempo, carril o pila de fichas, y el formato `git log` (repetía el de Proyectos).
 
 Contenido, en este orden:
+El detalle de cada trabajo va **en lista con guiones** (`-` verde en mono, texto en IBM Plex Sans), puntos cortos sin verbo. No mencionar el test de nivel de On Demand Languages en esta sección (decisión de Belén).
 - **On Demand Solutions** · Full Stack · Freelance · abr 2025 – ago 2026 · Remoto
-  APIs REST con Node.js y Express; interfaces en JS/HTML/CSS; automatizaciones con Google Sheets API y Apps Script (captura de leads en tiempo real); despliegues en Render y Hostinger; Meta Pixel y Google Analytics.
+  - Backend y APIs REST con Node.js y Express
+  - Interfaces web con JavaScript, HTML y CSS
+  - Captura de leads en tiempo real con Apps Script y Google Sheets
+  - Despliegues y dominios en Render y Hostinger
+  - Medición con Meta Pixel y Google Analytics
 - **Zaitec** · Full Stack · Prácticas · mar 2026 – jun 2026 · Remoto
-  Bases de datos SQLite; scripts en Python para extraer y formatear datos públicos; interfaces accesibles con Bootstrap; Kanban en Trello.
+  - Scripts en Python para extraer y ordenar datos públicos
+  - Bases de datos en SQLite
+  - Interfaz accesible con Bootstrap para consultar los datos
+  - Kanban en Trello
 - **Nerva Security** · Full Stack · Voluntariado · may 2025 – jul 2025 · Remoto
-  Interfaz corporativa responsive; estructura modular de rutas y controladores en Node.js; Scrum.
+  - Web corporativa responsive con HTML, CSS y JavaScript
+  - Rutas y controladores modulares en Node.js
+  - Scrum por sprints con el responsable técnico
 - **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Nada de óptica en esta sección: el Grado y el Máster ya los cuenta la historia.
 
 ### 5 · Contacto (100 % · 200 OK)
