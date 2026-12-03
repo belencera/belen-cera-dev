@@ -169,14 +169,32 @@ DESPLEGAR     Git · GitHub · Vercel · Render · Hostinger
 Las filas se enfocan y se descifran una a una.
 
 ### 4 · Experiencia (85 %)
-Estilo **historial de revisiones**: cada trabajo es una ficha con fecha, como las de una consulta.
+El segundo momento espectacular de la web, después de la historia (entre medias, Proyectos y Stack van con scroll normal):
+- **Diagonal** (escritorio, ≥ 900 px de ancho y ≥ 600 px de alto, sin movimiento reducido): **4 paradas en zigzag** (On Demand a la izquierda, Zaitec a la derecha, Nerva a la izquierda y la formación a la derecha), escalonadas a 0,48 pantallas en vertical para que la siguiente asome por abajo. **Sin pantalla fija:** las paradas suben con el scroll como el resto de la página. **Cada parada entra desde el lado contrario** (25 % del ancho) deslizándose en diagonal mientras se enfoca, y llega a su sitio justo cuando queda nítida (al 75 % de la pantalla, el mismo tramo que el enfoque). Ya en su sitio no se mueve de lado: lo que se está leyendo nunca se desplaza ni se corta.
+- **Descartado, por decisión de Belén:** la pantalla fija con una cámara que recorre un mapa (con pausas, el fondo se movía y el texto no, y desorientaba; sin pausas, la etiqueta fija y los márgenes daban saltos), mover todo el bloque de lado (el trabajo que se lee se desplazaba y se cortaba) y cualquier línea que una las paradas: una en ángulo que bordeaba cada trabajo (lo dejaba «encasillado»), tramos en diagonal (ángulos arbitrarios, puntas flotando) y una línea de hitos fija abajo.
+- Cada parada **se enfoca en 3 saltos** según su posición, como el resto de la web; al quedar nítida, periodo, empresa y rol **se descifran**. El build sube de 70 a 85 % repartido entre las 4 paradas.
+- Cada trabajo, **sin cajas**: línea fina arriba, **siempre verde**, periodo en gris, empresa con Optician Sans, «rol · tipo · modalidad» en verde y el detalle en IBM Plex Sans. La formación, con la misma forma y su línea verde: solo el CFGS de DAW.
+- **Página normal** (móvil, pantallas bajas o movimiento reducido): 3 trabajos en columnas (en móvil, uno debajo de otro) y la formación debajo; cada uno se enfoca según su posición.
+- Descartado por decisión de Belén: el guiño de base de datos (consultas SQL y «rows in set»), tablas con celdas, línea de tiempo, carril o pila de fichas, y el formato `git log` (repetía el de Proyectos).
+
+Contenido, en este orden:
+El detalle de cada trabajo va **en lista con cuadrados verdes** (como los nodos de la historia y de proyectos; texto en IBM Plex Sans), puntos cortos sin verbo. No mencionar el test de nivel de On Demand Languages en esta sección (decisión de Belén).
 - **On Demand Solutions** · Full Stack · Freelance · abr 2025 – ago 2026 · Remoto
-  APIs REST con Node.js y Express; interfaces en JS/HTML/CSS; automatizaciones con Google Sheets API y Apps Script (captura de leads en tiempo real); despliegues en Render y Hostinger; Meta Pixel y Google Analytics.
+  - Backend y APIs REST con Node.js y Express
+  - Interfaces web con JavaScript, HTML y CSS
+  - Captura de leads en tiempo real con Apps Script y Google Sheets
+  - Despliegues y dominios en Render y Hostinger
+  - Medición con Meta Pixel y Google Analytics
 - **Zaitec** · Full Stack · Prácticas · mar 2026 – jun 2026 · Remoto
-  Bases de datos SQLite; scripts en Python para extraer y formatear datos públicos; interfaces accesibles con Bootstrap; Kanban en Trello.
+  - Scripts en Python para extraer y ordenar datos públicos
+  - Bases de datos en SQLite
+  - Interfaz accesible con Bootstrap para consultar los datos
+  - Kanban en Trello
 - **Nerva Security** · Full Stack · Voluntariado · may 2025 – jul 2025 · Remoto
-  Interfaz corporativa responsive; estructura modular de rutas y controladores en Node.js; Scrum.
-- **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Grado en Óptica y Optometría. Máster en Terapia Visual.
+  - Web corporativa responsive con HTML, CSS y JavaScript
+  - Rutas y controladores modulares en Node.js
+  - Scrum por sprints con el responsable técnico
+- **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Nada de óptica en esta sección: el Grado y el Máster ya los cuenta la historia.
 
 ### 5 · Contacto (100 % · 200 OK)
 - HUD: `● build 100%`.

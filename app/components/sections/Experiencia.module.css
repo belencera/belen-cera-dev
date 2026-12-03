@@ -4,60 +4,172 @@
   padding: 120px 24px;
 }
 
-.historial {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+/* ==========================================================
+   Base: página normal (móvil, pantallas bajas y movimiento reducido)
+   Tres trabajos en columnas y la formación debajo.
+   ========================================================== */
 
-.ficha {
+.trabajos {
+  list-style: none;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 28px;
-  background: var(--surface);
-  border: 1px solid var(--grid);
+  gap: 56px;
 }
 
 @media (min-width: 900px) {
-  .ficha {
-    grid-template-columns: 200px 1fr;
-    gap: 32px;
+  .trabajos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 72px;
+    align-items: start;
   }
 }
 
-.fecha {
+/* La línea de arriba de cada trabajo, siempre verde */
+.trabajo {
+  padding-top: 20px;
+  border-top: 1px solid var(--green);
+}
+
+.periodo {
   font-family: var(--ff-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .empresa {
+  margin: 10px 0;
   font-family: var(--ff-display);
-  font-size: 24px;
+  font-size: clamp(22px, 2.2vw, 26px);
   font-weight: 400;
-  letter-spacing: 0.04em;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .meta {
-  margin: 4px 0 12px;
   font-family: var(--ff-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
 }
 
 .detalle {
-  max-width: 68ch;
+  margin-top: 14px;
+  list-style: none;
   font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Cada punto con un cuadrado verde, como los nodos de la historia y de proyectos.
+   La sangría alinea las líneas que se parten con el texto, no con el cuadrado. */
+.detalle li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+.detalle li + li {
+  margin-top: 4px;
+}
+
+/* Centrado en la primera línea (line-height 1.6 → mitad a 0.8em) */
+.detalle li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(0.8em - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+}
+
+/* Formación: debajo, la misma forma, más pequeña */
+.paradaFormacion {
+  margin-top: 80px;
 }
 
 .formacion {
-  list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--green);
+}
+
+.ciclo {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================
+   Diagonal: paradas escalonadas en zigzag que suben con el scroll; cada una
+   entra deslizándose desde el otro lado. Sin pantalla fija.
+   Misma condición que CAMARA en Experiencia.js.
+   ========================================================== */
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  /* A sangre: la escena ocupa todo el ancho aunque la sección tenga margen. Lo que se
+     sale por los lados al entrar se recorta (clip no crea barra de scroll). */
+  .escena {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow-x: clip;
+  }
+
+  .mapa {
+    position: relative;
+    /* flow-root: el margen de arriba de la formación no se «escapa» del mapa */
+    display: flow-root;
+  }
+
+  .trabajos {
+    display: block;
+  }
+
+  /* Cada parada empieza --paso-y por debajo de la anterior; a la izquierda o a la
+     derecha de la pantalla, alternando */
+  .parada {
+    position: absolute;
+    top: calc(var(--i) * var(--paso-y) * 100vh);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 0 14vw;
+    will-change: transform;
+  }
+
+  .parada[data-lado="der"] {
+    align-items: flex-end;
+  }
+
+  /* La última parada va en el flujo: así el mapa mide justo hasta ella y Contacto
+     llega a la distancia normal */
+  .paradaFormacion {
+    position: relative;
+    top: auto;
+    margin-top: calc(var(--i) * var(--paso-y) * 100vh);
+  }
+
+  /* Una parada por pantalla: el texto puede ir más grande */
+  .trabajo,
+  .formacion {
+    width: min(600px, 44vw);
+  }
+
+  .empresa {
+    font-size: clamp(30px, 3vw, 40px);
+  }
+
+  .detalle {
+    font-size: 18px;
+  }
+
+  .ciclo {
+    font-size: clamp(24px, 2.4vw, 30px);
+  }
 }

@@ -72,8 +72,13 @@ export const experiencia = [
     tipo: "Freelance",
     fechas: "abr 2025 – ago 2026",
     lugar: "Remoto",
-    detalle:
-      "APIs REST con Node.js y Express; interfaces en JS/HTML/CSS; automatizaciones con Google Sheets API y Apps Script (captura de leads en tiempo real); despliegues en Render y Hostinger; Meta Pixel y Google Analytics.",
+    detalle: [
+      "Backend y APIs REST con Node.js y Express",
+      "Interfaces web con JavaScript, HTML y CSS",
+      "Captura de leads en tiempo real con Apps Script y Google Sheets",
+      "Despliegues y dominios en Render y Hostinger",
+      "Medición con Meta Pixel y Google Analytics",
+    ],
   },
   {
     empresa: "Zaitec",
@@ -81,8 +86,12 @@ export const experiencia = [
     tipo: "Prácticas",
     fechas: "mar 2026 – jun 2026",
     lugar: "Remoto",
-    detalle:
-      "Bases de datos SQLite; scripts en Python para extraer y formatear datos públicos; interfaces accesibles con Bootstrap; Kanban en Trello.",
+    detalle: [
+      "Scripts en Python para extraer y ordenar datos públicos",
+      "Bases de datos en SQLite",
+      "Interfaz accesible con Bootstrap para consultar los datos",
+      "Kanban en Trello",
+    ],
   },
   {
     empresa: "Nerva Security",
@@ -90,16 +99,20 @@ export const experiencia = [
     tipo: "Voluntariado",
     fechas: "may 2025 – jul 2025",
     lugar: "Remoto",
-    detalle:
-      "Interfaz corporativa responsive; estructura modular de rutas y controladores en Node.js; Scrum.",
+    detalle: [
+      "Web corporativa responsive con HTML, CSS y JavaScript",
+      "Rutas y controladores modulares en Node.js",
+      "Scrum por sprints con el responsable técnico",
+    ],
   },
 ];
 
-export const formacion = [
-  "CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026",
-  "Grado en Óptica y Optometría",
-  "Máster en Terapia Visual",
-];
+// En Experiencia solo va la formación tech; lo óptico ya lo cuenta la historia.
+export const formacion = {
+  ciclo: "CFGS Desarrollo de Aplicaciones Web",
+  centro: "MEDAC Málaga",
+  periodo: "2024 – 2026",
+};
 
 export const contacto = {
   email: "belen_cera@hotmail.com",
