@@ -1,0 +1,186 @@
+"use client";
+
+import { useRef, useState } from "react";
+import CartaSnellen from "../sections/CartaSnellen";
+import { gsap, ScrollTrigger, useGSAP } from "../motor/gsap";
+import { registrarBloque, actualizarBloque, eliminarBloque } from "../motor/graduacion";
+import { HISTORIA, PASO_CAMBIO, FONDO_OPTICA, FONDO_CODIGO } from "./textos";
+import portada from "../sections/Portada.module.css";
+import styles from "./Escena.module.css";
+
+const PASOS = HISTORIA.length; // paso 0 = portada; 1…PASOS = frases
+
+// Scroll por frase, en altos de pantalla. Igual que --tramo en el CSS.
+const TRAMO = 0.6;
+
+// La línea vertical cruza la pantalla entre estos pasos, centrada en el cambio
+const CRUCE = 1.5;
+
+// Pantalla ancha y sin movimiento reducido: escena fija. Si no, página vertical normal.
+const ESCENA_FIJA = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
+
+const dosCifras = (n) => String(n).padStart(2, "0");
+
+export default function Escena() {
+  const recorrido = useRef(null);
+  const escenario = useRef(null);
+  const capaPortada = useRef(null);
+  const capaHistoria = useRef(null);
+  const [paso, setPaso] = useState(0);
+
+  useGSAP(
+    () => {
+      const id = registrarBloque();
+      const mm = gsap.matchMedia();
+
+      mm.add(ESCENA_FIJA, () => {
+        const rellenos = gsap.utils.toArray("[data-relleno]");
+        let actual = 0;
+
+        const aplicar = (self) => {
+          const alto = window.innerHeight;
+          const scroll = self.scroll() - self.start;
+
+          // Primera pantalla: scroll normal. La portada sube y la historia entra desde abajo.
+          const entrada = gsap.utils.clamp(0, 1, scroll / alto);
+          capaPortada.current.style.transform = `translateY(${-entrada * 100}%)`;
+          capaHistoria.current.style.transform = `translateY(${(1 - entrada) * 100}%)`;
+
+          // Después, la escena queda fija y cada tramo trae una frase. 0 → PASOS, continuo
+          const avance = entrada + Math.max(0, scroll - alto) / (alto * TRAMO);
+
+          // Línea vertical: 0 % = todo óptica, 100 % = todo código
+          const corte = gsap.utils.clamp(0, 1, (avance - PASO_CAMBIO + CRUCE) / (2 * CRUCE));
+          escenario.current.style.setProperty("--corte", `${(corte * 100).toFixed(2)}%`);
+
+          // Línea de abajo: cada tramo se llena mientras su frase está en pantalla
+          rellenos.forEach((el, i) => {
+            // La última frase solo tiene medio tramo de scroll
+            const largo = i === PASOS - 1 ? 0.5 : 1;
+            const lleno = gsap.utils.clamp(0, 1, (avance - i - 0.5) / largo);
+            el.style.transform = `scaleX(${lleno.toFixed(3)})`;
+          });
+
+          const nuevo = Math.min(PASOS, Math.round(avance));
+          if (nuevo === actual) return;
+          actual = nuevo;
+          setPaso(nuevo);
+          // −2.50 → −2.00 en pasos de 0,05
+          const bajada = Math.floor((nuevo / PASOS) * 10) / 10;
+          actualizarBloque(id, nuevo === 0 ? null : -2.5 + 0.5 * bajada);
+        };
+
+        ScrollTrigger.create({
+          trigger: recorrido.current,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: aplicar,
+          onRefresh: aplicar,
+        });
+
+        return () => {
+          capaPortada.current?.style.removeProperty("transform");
+          capaHistoria.current?.style.removeProperty("transform");
+          setPaso(0);
+          actualizarBloque(id, null);
+        };
+      });
+
+      return () => {
+        mm.revert();
+        eliminarBloque(id);
+      };
+    },
+    { scope: recorrido },
+  );
+
+  // La primera frase ya está en su sitio mientras la historia entra
+  const visible = Math.max(1, paso);
+  const siguiente = HISTORIA[visible];
+
+  return (
+    <div ref={recorrido} className={styles.recorrido} style={{ "--pasos": PASOS }}>
+      {/* Marcas para que el HUD sepa en qué sección está */}
+      <div className={styles.marcaPortada} data-seccion="listo" aria-hidden="true" />
+      <div className={styles.marcaHistoria} data-seccion="historia" aria-hidden="true" />
+
+      <div ref={escenario} className={styles.escenario} data-paso={paso}>
+        {/* Fondo: a la izquierda de la línea, código; a la derecha, optotipos */}
+        <div className={styles.mundo} aria-hidden="true">
+          <div className={styles.mitadOptica}>
+            <div className={styles.letras}>
+              {FONDO_OPTICA.map((f) => (
+                <p key={f.alto} style={{ fontSize: `${f.alto}vh` }}>
+                  {f.texto}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className={styles.mitadCodigo}>
+            <div className={`${styles.letras} ${styles.letrasCodigo}`}>
+              {FONDO_CODIGO.map((f) => (
+                <p key={f.alto} style={{ fontSize: `${f.alto * 0.8}vh` }}>
+                  {f.texto}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className={styles.linea} />
+        </div>
+
+        {/* La portada de siempre, sobre el fondo de letras */}
+        <div ref={capaPortada} className={styles.portada}>
+          <section className={portada.portada} aria-labelledby="portada-titulo">
+            <CartaSnellen />
+            <p className={portada.rol}>&gt; FULL_STACK_DEVELOPER</p>
+          </section>
+        </div>
+
+        <section ref={capaHistoria} className={styles.historia} aria-labelledby="historia-titulo">
+          <h2 id="historia-titulo" className="sr-only">
+            Historia
+          </h2>
+
+          <p className={styles.contador} aria-hidden="true">
+            <span>{dosCifras(visible)}</span> / {dosCifras(PASOS)}
+          </p>
+
+          {HISTORIA.map(({ frase }, i) => (
+            <p
+              key={frase}
+              className={styles.frase}
+              data-activa={visible === i + 1 || undefined}
+              data-cambio={i + 1 === PASO_CAMBIO || undefined}
+              data-larga={frase.length > 110 || undefined}
+            >
+              {frase}
+            </p>
+          ))}
+
+          {/* Lo que viene después, asomando: la historia sigue */}
+          {siguiente && (
+            <p key={siguiente.frase} className={styles.siguiente} aria-hidden="true">
+              {siguiente.frase}
+            </p>
+          )}
+
+          <div className={styles.hitos} aria-hidden="true">
+            {HISTORIA.map(({ hito }, i) => (
+              <div
+                key={hito}
+                className={styles.hito}
+                data-tech={i + 1 >= PASO_CAMBIO || undefined}
+                data-estado={paso === i + 1 ? "actual" : paso > i + 1 ? "hecho" : "pendiente"}
+              >
+                <span className={styles.riel}>
+                  <span className={styles.relleno} data-relleno />
+                </span>
+                <span className={styles.nombreHito}>{hito}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

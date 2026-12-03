@@ -1,6 +1,5 @@
 import Hud from "./components/hud/Hud";
-import Portada from "./components/sections/Portada";
-import Historia from "./components/sections/Historia";
+import Escena from "./components/escena/Escena";
 import Proyectos from "./components/sections/Proyectos";
 import Stack from "./components/sections/Stack";
 import Experiencia from "./components/sections/Experiencia";
@@ -11,8 +10,7 @@ export default function Home() {
     <>
       <Hud />
       <main>
-        <Portada />
-        <Historia />
+        <Escena />
         <Proyectos />
         <Stack />
         <Experiencia />
