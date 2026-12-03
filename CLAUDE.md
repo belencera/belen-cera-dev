@@ -288,11 +288,12 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Concepto cerrado
 - [x] Textos cerrados
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
-- [ ] Fase 4 · Construir por piezas ← **siguiente: 4.1 motor de saltos de enfoque**
+- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor y 4.2 portada y HUD; el cursor queda para más adelante) ← **siguiente: 4.3 Historia línea a línea**
 - [ ] Fase 5 · Vídeos
 - [ ] Fase 6 · Pulido y despliegue
 
 ### Pendiente de decidir
 - Sonido sí o no.
+- Qué cursor usar (probados y sin decidir: retícula, punto y bloque de terminal). De momento, el del sistema.
 - Si usamos el parpadeo como transición y en qué momentos.
 - Shader de refracción real en las lentes (fase de pulido).
