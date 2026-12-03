@@ -24,12 +24,12 @@ const INICIO_CRUCE = PASO_CAMBIO - 0.5;
 
 // Pantalla ancha y sin movimiento reducido: escena fija. Si no, página vertical normal.
 const ESCENA_FIJA = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
+const PAGINA_VERTICAL = "(max-width: 899.98px) and (prefers-reduced-motion: no-preference)";
 
 const dosCifras = (n) => String(n).padStart(2, "0");
 
 export default function Escena() {
   const recorrido = useRef(null);
-  const escenario = useRef(null);
   const capaPortada = useRef(null);
   const capaHistoria = useRef(null);
   const [paso, setPaso] = useState(0);
@@ -38,6 +38,11 @@ export default function Escena() {
     () => {
       const id = registrarBloque();
       const mm = gsap.matchMedia();
+
+      // 0 = todo óptica, 1 = todo código. Al terminar la historia se queda en 1
+      // y el código sigue de fondo en el resto de la página
+      const moverLinea = (corte) =>
+        recorrido.current.style.setProperty("--corte", `${(corte * 100).toFixed(2)}%`);
 
       mm.add(ESCENA_FIJA, () => {
         const rellenos = gsap.utils.toArray("[data-relleno]");
@@ -55,9 +60,9 @@ export default function Escena() {
           // Después, la escena queda fija y cada tramo trae una frase. 0 → PASOS, continuo
           const avance = entrada + Math.max(0, scroll - alto) / (alto * TRAMO);
 
-          // Línea vertical: 0 % = todo óptica, 100 % = todo código
+          // Línea vertical
           const corte = gsap.utils.clamp(0, 1, (avance - INICIO_CRUCE) / (PASOS - INICIO_CRUCE));
-          escenario.current.style.setProperty("--corte", `${(corte * 100).toFixed(2)}%`);
+          moverLinea(corte);
 
           // Línea de abajo: cada tramo se llena mientras su frase está en pantalla
           rellenos.forEach((el, n) => {
@@ -94,6 +99,18 @@ export default function Escena() {
         };
       });
 
+      // En vertical, la línea cruza durante la segunda mitad de la historia
+      mm.add(PAGINA_VERTICAL, () => {
+        const aplicar = (self) => moverLinea(gsap.utils.clamp(0, 1, (self.progress - 0.6) / 0.4));
+        ScrollTrigger.create({
+          trigger: recorrido.current,
+          start: "top top",
+          end: "bottom center",
+          onUpdate: aplicar,
+          onRefresh: aplicar,
+        });
+      });
+
       return () => {
         mm.revert();
         eliminarBloque(id);
@@ -112,30 +129,31 @@ export default function Escena() {
       <div className={styles.marcaPortada} data-seccion="listo" aria-hidden="true" />
       <div className={styles.marcaHistoria} data-seccion="historia" aria-hidden="true" />
 
-      <div ref={escenario} className={styles.escenario} data-paso={paso}>
-        {/* Fondo: a la izquierda de la línea, código; a la derecha, optotipos */}
-        <div className={styles.mundo} aria-hidden="true">
-          <div className={styles.mitadOptica}>
-            <div className={styles.letras}>
-              {FONDO_OPTICA.map((f) => (
-                <p key={f.alto} style={{ fontSize: `${f.alto}vh` }}>
-                  {f.texto}
-                </p>
-              ))}
-            </div>
+      {/* Fondo de toda la web, fijo detrás del contenido (por eso va fuera del escenario).
+          A la izquierda de la línea, código; a la derecha, optotipos */}
+      <div className={styles.mundo} aria-hidden="true">
+        <div className={styles.mitadOptica}>
+          <div className={styles.letras}>
+            {FONDO_OPTICA.map((f) => (
+              <p key={f.alto} style={{ fontSize: `${f.alto}vh` }}>
+                {f.texto}
+              </p>
+            ))}
           </div>
-          <div className={styles.mitadCodigo}>
-            <div className={`${styles.letras} ${styles.letrasCodigo}`}>
-              {FONDO_CODIGO.map((f) => (
-                <p key={f.alto} style={{ fontSize: `${f.alto * 0.8}vh` }}>
-                  {f.texto}
-                </p>
-              ))}
-            </div>
-          </div>
-          <div className={styles.linea} />
         </div>
+        <div className={styles.mitadCodigo}>
+          <div className={`${styles.letras} ${styles.letrasCodigo}`}>
+            {FONDO_CODIGO.map((f) => (
+              <p key={f.alto} style={{ fontSize: `${f.alto * 0.8}vh` }}>
+                {f.texto}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div className={styles.linea} />
+      </div>
 
+      <div className={styles.escenario} data-paso={paso}>
         {/* La portada de siempre, sobre el fondo de letras */}
         <div ref={capaPortada} className={styles.portada}>
           <section className={portada.portada} aria-labelledby="portada-titulo">
