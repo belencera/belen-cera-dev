@@ -171,12 +171,12 @@ export default function MyHistory() {
             <span>{dosCifras(visible)}</span> / {dosCifras(PASOS)}
           </p>
 
-          {HISTORIA.map(({ frase }, i) => (
+          {HISTORIA.map(({ frase, destacada }, i) => (
             <p
               key={frase}
               className={styles.frase}
               data-activa={visible === i + 1 || undefined}
-              data-larga={frase.length > 100 || undefined}
+              data-destacada={destacada || undefined}
             >
               {frase}
             </p>

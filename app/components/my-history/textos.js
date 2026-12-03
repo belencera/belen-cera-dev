@@ -1,8 +1,10 @@
 // Cada frase es un «cristal» de la historia. Son los textos cerrados del CLAUDE.md.
 // «hitos» son los guiños de la línea de abajo. Una frase puede tener varios: se reparten su tramo.
+// «destacada» marca la frase que va en grande.
 export const HISTORIA = [
   {
     hitos: ["E F P T O Z"],
+    destacada: true,
     frase: "Antes de buscar bugs en el código, los buscaba en la visión de mis pacientes.",
   },
   {
