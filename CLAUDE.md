@@ -66,13 +66,13 @@ En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan
 
 ### 5. Proyectos como ramas de git
 Una rama de git es un «¿y si pruebo esto?». Las lentes y el «¿Mejor con la 1… o con la 2?» se quitaron por decisión de Belén: no recuperarlos.
-- Una **línea verde (el tronco)** recorre la sección. Cada «¿y si?» es un **nodo** (un cuadrado, como los de la línea de la historia) del que sale una rama hacia su proyecto.
-- **Escritorio:** la pantalla queda fija y el scroll mueve una **cámara en diagonal** por un mapa más grande que la pantalla, **con una parada en cada proyecto** para leerlo. La línea se dibuja con el scroll y cada proyecto llega borroso y se enfoca en 3 saltos.
-- **Móvil y movimiento reducido:** tronco vertical a la izquierda y proyectos uno debajo de otro, sin cámara.
-- Cada proyecto: ventana con la barra del nombre y el **vídeo-demo en 16:10**; debajo, **«por dentro»** en una línea tipo terminal (`A → B → C`) cuyos pasos se iluminan en verde uno a uno; al lado, titular, texto, estado, stack y enlaces.
+- Una **línea verde (el tronco)**, fija, recorre la sección a la izquierda. Cada «¿y si?» es un **nodo** (un cuadrado verde, como los de la línea de la historia).
+- **En vertical en todas las pantallas**, con scroll normal: proyectos uno debajo de otro.
+- Cada proyecto: ventana con la barra del nombre y el **vídeo-demo en 16:10**; debajo, **«por dentro»** en una línea tipo terminal (`A → B → C`); al lado, titular, texto, estado, stack y enlaces.
+- **Movimiento:** solo el enfoque en 3 saltos del motor (cada proyecto sube el build) y el cursor `_` parpadeando tras «ver más...», como en una terminal (fijo con movimiento reducido).
+- **Descartado por decisión de Belén, por ser demasiado movimiento: no recuperar.** Una cámara en diagonal con la pantalla fija (justo después de la escena fija de la historia) y animar la línea (que se dibuje con el scroll, nodos que se encienden, rama a 45° hacia la ventana, nombre descifrado y pasos de «por dentro» encendiéndose).
 - El vídeo arranca cuando el proyecto termina de enfocarse.
 - El tronco termina en un último nodo: **«ver más...»**, que lleva a github.com/belencera.
-- Con el tabulador, la cámara va al enlace enfocado.
 
 ### 6. Transición entre secciones
 - Opcional: un **parpadeo** (dos párpados que cierran y abren la pantalla) en momentos concretos. No abusar de él.
@@ -280,7 +280,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
    1. Sistema de saltos de enfoque (el motor).
    2. Portada: carta, HUD, retícula y arranque tipo terminal.
    3. Historia, que se enfoca línea a línea.
-   4. Proyectos como ramas de git: (1) estructura vertical, (2) mapa y cámara en diagonal, (3) animación de la línea, los nodos, el enfoque y «por dentro».
+   4. Proyectos como ramas de git: tronco vertical con nodos, ventana para el vídeo, «por dentro» y «ver más...».
    5. Stack, experiencia y contacto.
 5. **Vídeos de los proyectos** (Playwright + Remotion).
 6. **Pulido:** móvil, reduced motion, rendimiento, modo claro, SEO y despliegue en Vercel.
@@ -290,7 +290,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Concepto cerrado
 - [x] Textos cerrados
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
-- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, y 4.3 Historia; el cursor queda para más adelante. En curso: 4.4 Proyectos, hecha la pieza 1 de estructura) ← **siguiente: 4.4 pieza 2, mapa y cámara**
+- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, 4.3 Historia y 4.4 Proyectos; el cursor queda para más adelante) ← **siguiente: 4.5 Stack, experiencia y contacto**
 - [ ] Fase 5 · Vídeos
 - [ ] Fase 6 · Pulido y despliegue
 
