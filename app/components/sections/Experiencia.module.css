@@ -90,6 +90,11 @@
    Misma condición que CAMARA en Experiencia.js.
    ========================================================== */
 @media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  /* Con la cámara, el aire de abajo ya lo da la escena (ver margin-bottom) */
+  .experiencia {
+    padding-bottom: 0;
+  }
+
   /* A sangre: la escena ocupa todo el ancho aunque la sección tenga margen */
   .escena {
     --altura-parada: 30vh; /* dónde empieza el texto de cada parada en la pantalla */
@@ -98,6 +103,10 @@
     width: 100vw;
     height: calc((var(--duracion) + 1) * 100vh);
     margin-left: calc(50% - 50vw);
+    /* Al soltarse la pantalla fija, la formación queda arriba y debajo sobra casi
+       toda la pantalla: se recorta para que Contacto llegue a la distancia normal
+       (160px reserva el alto de la formación y un poco de aire) */
+    margin-bottom: calc(160px - (100vh - var(--altura-parada)));
   }
 
   /* La etiqueta va dentro de la escena fija: se queda arriba, quieta, mientras la
