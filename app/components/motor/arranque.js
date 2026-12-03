@@ -2,7 +2,7 @@
 // Los comparten el log del HUD y la carta de la portada para ir sincronizados:
 // cada línea del log que termina = un salto de enfoque de la carta.
 
-export const LOG_ARRANQUE = ["> init optometry.sys", "> calibrando foróptero...", "> listo"];
+export const LOG_ARRANQUE = ["> hola, mundo", "> cargando portfolio...", "> listo"];
 
 export const RETARDO_ARRANQUE = 0.3;
 export const DURACION_LINEA = 0.6;
