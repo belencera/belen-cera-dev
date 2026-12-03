@@ -8,11 +8,10 @@ import {
   CARACTERES_DESCIFRADO,
   prefiereMenosMovimiento,
 } from "../motor/gsap";
+import { LOG_ARRANQUE, RETARDO_ARRANQUE, DURACION_LINEA } from "../motor/arranque";
 import { useGraduacion, formatearGraduacion } from "../motor/graduacion";
 import Descifrado from "../motor/Descifrado";
 import styles from "./Hud.module.css";
-
-const LOG_ARRANQUE = ["> init optometry.sys", "> calibrando foróptero...", "> listo"];
 
 // Coordenada con 3 cifras como mínimo: 7 → "007"
 const cifras = (n) => String(Math.round(n)).padStart(3, "0");
@@ -29,16 +28,16 @@ export default function Hud() {
   useGSAP(
     () => {
       if (prefiereMenosMovimiento()) return;
-      const lineas = gsap.utils.toArray(`.${styles.lineaLog}`);
+      const lineas = gsap.utils.toArray("[data-linea-log]");
       const cursor = raiz.current.querySelector(`.${styles.cursor}`);
 
       lineas.forEach((linea) => (linea.textContent = ""));
       gsap.set(cursor, { autoAlpha: 0 });
 
-      const tl = gsap.timeline({ delay: 0.3 });
+      const tl = gsap.timeline({ delay: RETARDO_ARRANQUE });
       lineas.forEach((linea, i) => {
         tl.to(linea, {
-          duration: 0.6,
+          duration: DURACION_LINEA,
           scrambleText: { text: LOG_ARRANQUE[i], chars: CARACTERES_DESCIFRADO, revealDelay: 0.2 },
         });
       });
@@ -85,7 +84,7 @@ export default function Hud() {
       <div className={`${styles.esquina} ${styles.arribaIzq}`} aria-hidden="true">
         {LOG_ARRANQUE.map((linea, i) => (
           <p key={linea}>
-            <span className={styles.lineaLog}>{linea}</span>
+            <span data-linea-log>{linea}</span>
             {i === LOG_ARRANQUE.length - 1 && <span className={styles.cursor}>_</span>}
           </p>
         ))}

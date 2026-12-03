@@ -11,6 +11,14 @@
   text-align: center;
 }
 
+/* La carta empieza desenfocada ya desde el CSS, para que no se vea nítida
+   ni un instante antes de que cargue JavaScript. Después la enfoca CartaSnellen. */
+@media (prefers-reduced-motion: no-preference) {
+  .enfoque {
+    filter: blur(9px);
+  }
+}
+
 /* Carta de Snellen: cada fila más pequeña que la anterior */
 .carta {
   display: flex;
@@ -21,9 +29,7 @@
   line-height: 1.15;
 }
 
-.fila1,
-.fila2,
-.fila3 {
+.fila {
   display: block;
   /* El espaciado de la carta se hace con CSS, no con espacios en el texto */
   letter-spacing: 0.35em;

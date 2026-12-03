@@ -22,6 +22,11 @@
   color: var(--text-muted);
 }
 
+/* Cada línea del log reserva su hueco aunque aún esté vacía */
+.arribaIzq p {
+  min-height: 1.7em;
+}
+
 .arribaDer {
   top: 20px;
   right: 24px;

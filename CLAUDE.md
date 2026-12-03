@@ -90,7 +90,7 @@ E L É N
 C E R A
 > FULL_STACK_DEVELOPER
 ```
-- Las tres primeras líneas empiezan desenfocadas.
+- Las tres primeras líneas empiezan desenfocadas y **se enfocan solas al cargar, sin scroll**: un salto por cada línea del log de arranque (unos 2-3 segundos en total). Es la única sección que no depende del scroll.
 - **La última línea (`> FULL_STACK_DEVELOPER`) está nítida desde el principio**, en verde. En el oculista siempre hay una línea que sí lees, y así nadie piensa que la web no ha cargado.
 - HUD completo y log de arranque tipo terminal.
 - Indicación `scroll ↓ para graduar`.
