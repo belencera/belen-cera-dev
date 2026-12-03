@@ -20,9 +20,14 @@ export const HISTORIA = [
     frase: "La tecnología llevaba toda la vida llamándome. Un día decidí escucharla.",
   },
   {
-    hitos: ["git switch dev", "npm install"],
+    hitos: ["git switch dev"],
     frase:
-      "Empecé de cero con el Grado Superior en Desarrollo de Aplicaciones Web, pero sabía que el título no bastaba. Así que no esperé a terminar: mientras estudiaba, ya construía webs y automatizaciones para empresas reales.",
+      "Empecé de cero con el Grado Superior en Desarrollo de Aplicaciones Web, pero sabía que el título no bastaba.",
+  },
+  {
+    hitos: ["npm install"],
+    frase:
+      "Así que no esperé a terminar: mientras estudiaba, ya construía webs y automatizaciones para empresas reales.",
   },
   {
     hitos: ["git push", "200 OK"],

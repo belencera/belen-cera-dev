@@ -19,7 +19,7 @@ const HITOS = HISTORIA.flatMap(({ hitos }, i) =>
 const TRAMO = 0.45;
 
 // Frases que tarda la línea vertical en cruzar la pantalla. Arranca al entrar la de PASO_CAMBIO.
-const CRUCE = 2;
+const CRUCE = 3;
 
 // Pantalla ancha y sin movimiento reducido: escena fija. Si no, página vertical normal.
 const ESCENA_FIJA = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
