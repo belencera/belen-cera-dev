@@ -24,14 +24,10 @@
   }
 }
 
+/* La línea de arriba de cada trabajo, siempre verde */
 .trabajo {
   padding-top: 20px;
-  border-top: 1px solid var(--grid);
-  transition: border-color 0.15s;
-}
-
-.trabajo:hover {
-  border-top-color: var(--green);
+  border-top: 1px solid var(--green);
 }
 
 .periodo {
@@ -73,7 +69,7 @@
   align-items: baseline;
   gap: 8px 28px;
   padding-top: 18px;
-  border-top: 1px solid var(--grid);
+  border-top: 1px solid var(--green);
 }
 
 .ciclo {
@@ -86,78 +82,54 @@
 }
 
 /* ==========================================================
-   Cámara: pantalla fija y un mapa en zigzag que baja en diagonal.
+   Diagonal: paradas escalonadas en zigzag que suben con el scroll; cada una
+   entra deslizándose desde el otro lado. Sin pantalla fija.
    Misma condición que CAMARA en Experiencia.js.
    ========================================================== */
 @media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  /* Con la cámara, el aire de abajo ya lo da la escena (ver margin-bottom) */
-  .experiencia {
-    padding-bottom: 0;
-  }
-
-  /* A sangre: la escena ocupa todo el ancho aunque la sección tenga margen */
+  /* A sangre: la escena ocupa todo el ancho aunque la sección tenga margen. Lo que se
+     sale por los lados al entrar se recorta (clip no crea barra de scroll). */
   .escena {
-    --altura-parada: 30vh; /* dónde empieza el texto de cada parada en la pantalla */
-
-    position: relative;
     width: 100vw;
-    height: calc((var(--duracion) + 1) * 100vh);
     margin-left: calc(50% - 50vw);
-    /* Al soltarse la pantalla fija, la formación queda arriba y debajo sobra casi
-       toda la pantalla: se recorta para que Contacto llegue a la distancia normal
-       (160px reserva el alto de la formación y un poco de aire) */
-    margin-bottom: calc(160px - (100vh - var(--altura-parada)));
-  }
-
-  /* La etiqueta va dentro de la escena fija: se queda arriba, quieta, mientras la
-     cámara se mueve (como el contador de la historia), justo encima de las paradas */
-  .cabecera {
-    position: absolute;
-    z-index: 1;
-    top: calc(var(--altura-parada) - 88px);
-    left: 14vw;
-    right: 14vw;
-  }
-
-  .escenario {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
+    overflow-x: clip;
   }
 
   .mapa {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: calc((1 + var(--zigzag)) * 100vw);
-    height: calc(((var(--paradas) - 1) * var(--paso-y) + 1) * 100vh);
-    will-change: transform;
+    position: relative;
+    /* flow-root: el margen de arriba de la formación no se «escapa» del mapa */
+    display: flow-root;
   }
 
   .trabajos {
     display: block;
   }
 
-  /* Cada parada ocupa una pantalla, pero se solapan: cada una empieza --paso-y por
-     debajo de la anterior. Las de la derecha, desplazadas por el zigzag. */
+  /* Cada parada empieza --paso-y por debajo de la anterior; a la izquierda o a la
+     derecha de la pantalla, alternando */
   .parada {
     position: absolute;
     top: calc(var(--i) * var(--paso-y) * 100vh);
     left: 0;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: flex-start;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
     margin: 0;
-    padding: var(--altura-parada) 14vw 48px;
+    padding: 0 14vw;
+    will-change: transform;
   }
 
   .parada[data-lado="der"] {
-    left: calc(var(--zigzag) * 100vw);
     align-items: flex-end;
+  }
+
+  /* La última parada va en el flujo: así el mapa mide justo hasta ella y Contacto
+     llega a la distancia normal */
+  .paradaFormacion {
+    position: relative;
+    top: auto;
+    margin-top: calc(var(--i) * var(--paso-y) * 100vh);
   }
 
   /* Una parada por pantalla: el texto puede ir más grande */
@@ -176,11 +148,5 @@
 
   .ciclo {
     font-size: clamp(24px, 2.4vw, 30px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .trabajo {
-    transition: none;
   }
 }

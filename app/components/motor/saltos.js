@@ -21,10 +21,8 @@ function nivelDesdeProgreso(progreso) {
  * Enfoca un elemento en 3 saltos según el scroll. Devuelve la función de limpieza.
  * - reducido: con movimiento reducido no hay blur, solo se avisa del nivel.
  * - alCambiar(nivel, animar): se llama en cada cambio de nivel.
- * - tramo: opcional, { trigger, start, end } de ScrollTrigger para cambiar el tramo de
- *   enfoque (p. ej., cuando el elemento no se mueve con el scroll sino con una cámara).
  */
-export function crearSaltos(el, { reducido, alCambiar, tramo }) {
+export function crearSaltos(el, { reducido, alCambiar }) {
   let nivelActual = -1;
 
   const aplicar = (nivel, animar) => {
@@ -64,7 +62,6 @@ export function crearSaltos(el, { reducido, alCambiar, tramo }) {
     trigger: el,
     start: "top bottom",
     end: `clamp(top ${ALTURA_NITIDO})`,
-    ...tramo,
     onUpdate: (self) => aplicar(nivelDesdeProgreso(self.progress), true),
     // Al cargar (o recalcular) a mitad de página, colocar sin animación
     onRefresh: (self) => aplicar(nivelDesdeProgreso(self.progress), false),
