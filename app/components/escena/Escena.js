@@ -10,8 +10,8 @@ import styles from "./Escena.module.css";
 
 const PASOS = HISTORIA.length; // paso 0 = portada; 1…PASOS = frases
 
-// Scroll por frase, en altos de pantalla. Igual que --tramo en el CSS.
-const TRAMO = 0.6;
+// Scroll por frase, en altos de pantalla (0.45 = 45 %). Más bajo, cambian antes.
+const TRAMO = 0.45;
 
 // La línea vertical cruza la pantalla entre estos pasos, centrada en el cambio
 const CRUCE = 1.5;
@@ -99,7 +99,7 @@ export default function Escena() {
   const siguiente = HISTORIA[visible];
 
   return (
-    <div ref={recorrido} className={styles.recorrido} style={{ "--pasos": PASOS }}>
+    <div ref={recorrido} className={styles.recorrido} style={{ "--pasos": PASOS, "--tramo": `${TRAMO * 100}vh` }}>
       {/* Marcas para que el HUD sepa en qué sección está */}
       <div className={styles.marcaPortada} data-seccion="listo" aria-hidden="true" />
       <div className={styles.marcaHistoria} data-seccion="historia" aria-hidden="true" />
