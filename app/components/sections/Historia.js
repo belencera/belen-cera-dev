@@ -1,14 +1,16 @@
 import EtiquetaSeccion from "../EtiquetaSeccion";
-import Enfoque from "../motor/Enfoque";
+import EnfoqueLineas from "../motor/EnfoqueLineas";
 import styles from "./Historia.module.css";
 
 export default function Historia() {
   return (
     <section className={styles.historia} data-graduacion="-2.00" aria-labelledby="historia-titulo">
-      <Enfoque desde={-2.5} hasta={-2}>
-        <EtiquetaSeccion id="historia-titulo" numero="01" nombre="HISTORIA" graduacion="−2.00" />
+      <EnfoqueLineas desde={-2.5} hasta={-2}>
+        <div data-entero>
+          <EtiquetaSeccion id="historia-titulo" numero="01" nombre="HISTORIA" graduacion="−2.00" />
+        </div>
 
-        {/* Cada <p> es una «línea» que el motor enfocará por separado */}
+        {/* EnfoqueLineas divide cada <p> en sus líneas y las enfoca por separado */}
         <div className={styles.texto}>
           <p className={styles.destacada}>
             Antes de buscar bugs en el código, los buscaba en la visión de mis pacientes.
@@ -21,7 +23,13 @@ export default function Historia() {
             Me gustaba lo que hacía. Pero había algo que no encajaba: mi sitio estaba en otro lado.
           </p>
           <p>La tecnología llevaba toda la vida llamándome. Un día decidí escucharla.</p>
-          <p className={styles.pausa}>Cambié de lente.</p>
+          {/* La pausa: va de una pieza y se descifra. Los lectores de pantalla leen el texto fijo. */}
+          <p className={styles.pausa} data-entero>
+            <span className="sr-only">Cambié de lente.</span>
+            <span aria-hidden="true" data-descifrar="Cambié de lente.">
+              Cambié de lente.
+            </span>
+          </p>
           <p>
             Empecé de cero con el Grado Superior en Desarrollo de Aplicaciones Web, pero sabía que
             el título no bastaba. Así que no esperé a terminar: mientras estudiaba, ya construía
@@ -33,7 +41,7 @@ export default function Historia() {
           </p>
           <p className={styles.destacada}>Y ahora, por fin, lo veo claro.</p>
         </div>
-      </Enfoque>
+      </EnfoqueLineas>
     </section>
   );
 }

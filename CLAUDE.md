@@ -36,8 +36,8 @@ Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado d
 
 ### 1. Saltos de enfoque (el motor de toda la web)
 - Cada sección ocupa aproximadamente 1,5 pantallas de scroll.
-- El tramo de enfoque va desde que el bloque asoma por abajo hasta que su borde superior llega a **media pantalla**. Así, cuando lo tienes delante, ya está nítido.
-- Al pasar el **33%, el 66% y el 100%** de ese tramo hay un salto de enfoque: blur aproximado de `9px → 5px → 2px → 0px`.
+- El tramo de enfoque va desde que el bloque asoma por abajo hasta que su borde superior llega al **75 % de la altura de la pantalla** (contando desde arriba). El enfoque va siempre por delante de la lectura.
+- Al pasar el **33%, el 66% y el 100%** de ese tramo hay un salto de enfoque: blur aproximado de `6px → 3px → 1px → 0px` (la portada, que se enfoca sola, usa `9 → 5 → 2 → 0`).
 - El paso entre niveles es **seco** (un salto rápido de unos 200 ms, **sin zoom ni escala**), no un desenfoque continuo. Esa sensación de cristal que cambia es la firma de la web.
 - El enfoque depende **solo de la posición del scroll**. Si el visitante se para, el bloque se queda en el nivel en que esté (no se enfoca solo).
 - Con cada salto baja el contador de graduación.
@@ -46,7 +46,7 @@ Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado d
 
 ### 2. Descifrado de letras
 - En cada salto de enfoque, los textos cortos (títulos, carta, HUD) pasan por caracteres aleatorios hasta quedar fijos, como en una terminal.
-- Plugin de GSAP: **ScrambleText**. Juego de caracteres: mayúsculas, números y `#<>/_`.
+- Plugin de GSAP: **ScrambleText**. Juego de caracteres: mayúsculas, números y `#‹›/_` (no `< >`: el plugin escribe HTML y se comen letras).
 - En párrafos largos NO se usa el descifrado: allí el enfoque se aplica **palabra a palabra** o línea a línea con SplitText.
 
 ### 3. HUD (lecturas en las esquinas)
@@ -288,7 +288,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Concepto cerrado
 - [x] Textos cerrados
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
-- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor y 4.2 portada y HUD; el cursor queda para más adelante) ← **siguiente: 4.3 Historia línea a línea**
+- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, y 4.3 Historia; el cursor queda para más adelante) ← **siguiente: 4.4 Proyectos**
 - [ ] Fase 5 · Vídeos
 - [ ] Fase 6 · Pulido y despliegue
 

@@ -2,6 +2,8 @@
   max-width: var(--ancho-contenido);
   margin: 0 auto;
   padding: 120px 24px;
+  /* Aire al final: el título siguiente no empieza a enfocarse hasta que se lee la última frase */
+  padding-bottom: max(120px, 34vh);
 }
 
 .texto {
@@ -21,7 +23,7 @@
 
 /* La pausa dramática: sola y con aire alrededor */
 .pausa {
-  margin: 48px 0;
+  margin: 24vh 0;
   font-family: var(--ff-mono);
   font-size: 1.1em;
   color: var(--green);
