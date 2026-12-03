@@ -9,11 +9,6 @@
    Tres trabajos en columnas y la formación debajo.
    ========================================================== */
 
-/* En la página normal la línea es de la cámara: no se ve */
-.linea {
-  display: none;
-}
-
 .trabajos {
   list-style: none;
   display: grid;
@@ -97,10 +92,22 @@
 @media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   /* A sangre: la escena ocupa todo el ancho aunque la sección tenga margen */
   .escena {
+    --altura-parada: 30vh; /* dónde empieza el texto de cada parada en la pantalla */
+
     position: relative;
     width: 100vw;
     height: calc((var(--duracion) + 1) * 100vh);
     margin-left: calc(50% - 50vw);
+  }
+
+  /* La etiqueta va dentro de la escena fija: se queda arriba, quieta, mientras la
+     cámara se mueve (como el contador de la historia), justo encima de las paradas */
+  .cabecera {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--altura-parada) - 88px);
+    left: 14vw;
+    right: 14vw;
   }
 
   .escenario {
@@ -119,20 +126,6 @@
     will-change: transform;
   }
 
-  /* La línea entre paradas: verde y tenue, como la de la historia */
-  .linea {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    fill: none;
-    stroke: var(--green);
-    stroke-width: 1;
-    opacity: 0.45;
-  }
-
   .trabajos {
     display: block;
   }
@@ -145,12 +138,12 @@
     left: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: flex-start;
     width: 100vw;
     height: 100vh;
     margin: 0;
-    padding: 96px 14vw 48px;
+    padding: var(--altura-parada) 14vw 48px;
   }
 
   .parada[data-lado="der"] {

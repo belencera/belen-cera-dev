@@ -34,21 +34,6 @@ const DURACION = inicioViaje(PARADAS) - PARADA + PARADA_FINAL;
 const CAMARA =
   "(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
 
-// Línea entre paradas: baja, gira en chaflán, cruza en horizontal y vuelve a bajar.
-// Cruza por debajo del texto de la parada de arriba (a.fondo), para no tacharlo.
-const CHAFLAN = 60;
-function tramoLinea(a, b) {
-  const giro = Math.min(a.fondo + 32 + CHAFLAN, b.y - CHAFLAN);
-  const sentido = Math.sign(b.x - a.x);
-  return [
-    `L${a.x} ${giro - CHAFLAN}`,
-    `L${a.x + sentido * CHAFLAN} ${giro}`,
-    `L${b.x - sentido * CHAFLAN} ${giro}`,
-    `L${b.x} ${giro + CHAFLAN}`,
-    `L${b.x} ${b.y}`,
-  ].join(" ");
-}
-
 // Parada i: a la izquierda las pares, a la derecha las impares
 const lado = (i) => (i % 2 === 0 ? "izq" : "der");
 
@@ -56,7 +41,6 @@ export default function Experiencia() {
   const raiz = useRef(null);
   const escena = useRef(null);
   const mapa = useRef(null);
-  const linea = useRef(null);
 
   useGSAP(
     () => {
@@ -148,31 +132,11 @@ export default function Experiencia() {
             }),
           );
 
-          // Línea: une las paradas midiendo dónde quedan dentro del mapa
-          const dibujarLinea = () => {
-            const origen = mapa.current.getBoundingClientRect();
-            const puntos = paradas.map((p) => {
-              const caja = contenido(paradas.indexOf(p)).getBoundingClientRect();
-              const izquierda = p.dataset.lado === "izq";
-              return {
-                x: (izquierda ? caja.left - 40 : caja.right + 40) - origen.left,
-                y: caja.top + 8 - origen.top,
-                fondo: caja.bottom - origen.top,
-              };
-            });
-            let d = `M${puntos[0].x} 0 L${puntos[0].x} ${puntos[0].y}`;
-            for (let i = 1; i < puntos.length; i++) d += ` ${tramoLinea(puntos[i - 1], puntos[i])}`;
-            linea.current.setAttribute("d", d);
-          };
-          dibujarLinea();
-          ScrollTrigger.addEventListener("refreshInit", dibujarLinea);
           ScrollTrigger.refresh();
 
           return () => {
-            ScrollTrigger.removeEventListener("refreshInit", dibujarLinea);
             limpiezas.forEach((limpiar) => limpiar());
             gsap.set(mapa.current, { clearProps: "transform" });
-            linea.current?.removeAttribute("d");
           };
         },
       );
@@ -192,11 +156,6 @@ export default function Experiencia() {
       data-seccion="experiencia"
       aria-labelledby="experiencia-titulo"
     >
-      {/* La etiqueta solo se enfoca: no cambia el progreso */}
-      <Enfoque desde={PROGRESO_PREVIO} hasta={PROGRESO_PREVIO}>
-        <EtiquetaSeccion id="experiencia-titulo" numero="04" nombre="EXPERIENCIA" />
-      </Enfoque>
-
       <div
         ref={escena}
         className={styles.escena}
@@ -208,11 +167,13 @@ export default function Experiencia() {
         }}
       >
         <div className={styles.escenario}>
-          <div ref={mapa} className={styles.mapa}>
-            <svg className={styles.linea} aria-hidden="true">
-              <path ref={linea} />
-            </svg>
+          {/* La etiqueta solo se enfoca: no cambia el progreso. Con la cámara, se queda
+              fija arriba mientras las paradas pasan por debajo */}
+          <Enfoque desde={PROGRESO_PREVIO} hasta={PROGRESO_PREVIO} className={styles.cabecera}>
+            <EtiquetaSeccion id="experiencia-titulo" numero="04" nombre="EXPERIENCIA" />
+          </Enfoque>
 
+          <div ref={mapa} className={styles.mapa}>
             <ol className={styles.trabajos}>
               {experiencia.map((t, i) => (
                 <li
