@@ -1,40 +1,38 @@
 // Cada frase es un «cristal» de la historia. Son los textos cerrados del CLAUDE.md.
-// «hito» es el guiño que aparece en la línea de abajo: óptica antes del cambio, tech después.
+// «hitos» son los guiños de la línea de abajo. Una frase puede tener varios: se reparten su tramo.
 export const HISTORIA = [
   {
-    hito: "E F P T O Z",
+    hitos: ["E F P T O Z"],
     frase: "Antes de buscar bugs en el código, los buscaba en la visión de mis pacientes.",
   },
   {
-    hito: "OD −2.50",
+    hitos: ["OD −2.50"],
     frase:
       "Grado en Óptica y Optometría. Máster en Terapia Visual. Cinco años en consulta: dos en una óptica y tres en un centro de terapia visual.",
   },
   {
-    hito: "AX 180°",
+    hitos: ["¿1 o 2?"],
     frase:
       "Me gustaba lo que hacía. Pero había algo que no encajaba: mi sitio estaba en otro lado.",
   },
   {
-    hito: "¿1 o 2?",
+    hitos: ["hello, world"],
     frase: "La tecnología llevaba toda la vida llamándome. Un día decidí escucharla.",
   },
-  { hito: "git switch dev", frase: "Cambié de lente." },
   {
-    hito: "npm install",
+    hitos: ["git switch dev", "npm install"],
     frase:
       "Empecé de cero con el Grado Superior en Desarrollo de Aplicaciones Web, pero sabía que el título no bastaba. Así que no esperé a terminar: mientras estudiaba, ya construía webs y automatizaciones para empresas reales.",
   },
   {
-    hito: "git push",
+    hitos: ["git push", "200 OK"],
     frase:
       "Hoy desarrollo de principio a fin: frontend, backend, APIs, datos y automatización. Y no sé estar sin aprender algo nuevo cada día.",
   },
-  { hito: "200 OK", frase: "Y ahora, por fin, lo veo claro." },
 ];
 
-// Paso de «Cambié de lente.» (el paso 0 es la portada)
-export const PASO_CAMBIO = 5;
+// Paso en el que la óptica deja paso al código (el paso 0 es la portada)
+export const PASO_CAMBIO = 4;
 
 // Fondo: filas de tamaño decreciente (altura en vh), como una carta de Snellen
 const ALTOS = [25, 18, 13, 10, 8, 6, 4.5];

@@ -96,7 +96,7 @@ C E R A
 - Indicación `scroll ↓ para graduar`.
 
 ### 1 · Historia (−2.00)
-Se enfoca **línea a línea** según el scroll. La frase final es el momento en que la sección termina de enfocarse.
+Se enfoca **línea a línea** según el scroll.
 
 > **Antes de buscar bugs en el código, los buscaba en la visión de mis pacientes.**
 >
@@ -106,15 +106,11 @@ Se enfoca **línea a línea** según el scroll. La frase final es el momento en 
 >
 > La tecnología llevaba toda la vida llamándome. Un día decidí escucharla.
 >
-> Cambié de lente.
->
 > Empecé de cero con el Grado Superior en Desarrollo de Aplicaciones Web, pero sabía que el título no bastaba. Así que no esperé a terminar: mientras estudiaba, ya construía webs y automatizaciones para empresas reales.
 >
 > Hoy desarrollo de principio a fin: frontend, backend, APIs, datos y automatización. Y no sé estar sin aprender algo nuevo cada día.
->
-> **Y ahora, por fin, lo veo claro.**
 
-«Cambié de lente» va sola en su línea: es la pausa dramática.
+«Cambié de lente» y «Y ahora, por fin, lo veo claro» se quitaron por decisión de Belén: no recuperarlas.
 
 ### 2 · Proyectos (−1.50 → −0.75)
 **Título de la sección:** *Todo empieza con un "¿y si?"* (comillas rectas: Optician Sans no tiene « »)

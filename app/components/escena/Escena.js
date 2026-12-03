@@ -10,11 +10,16 @@ import styles from "./Escena.module.css";
 
 const PASOS = HISTORIA.length; // paso 0 = portada; 1…PASOS = frases
 
+// Los tramos de la línea de abajo, en orden, con la frase a la que pertenecen
+const HITOS = HISTORIA.flatMap(({ hitos }, i) =>
+  hitos.map((nombre, k) => ({ nombre, paso: i + 1, orden: k, total: hitos.length })),
+);
+
 // Scroll por frase, en altos de pantalla (0.45 = 45 %). Más bajo, cambian antes.
 const TRAMO = 0.45;
 
-// La línea vertical cruza la pantalla entre estos pasos, centrada en el cambio
-const CRUCE = 1.5;
+// Frases que tarda la línea vertical en cruzar la pantalla. Arranca al entrar la de PASO_CAMBIO.
+const CRUCE = 2;
 
 // Pantalla ancha y sin movimiento reducido: escena fija. Si no, página vertical normal.
 const ESCENA_FIJA = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
@@ -50,14 +55,16 @@ export default function Escena() {
           const avance = entrada + Math.max(0, scroll - alto) / (alto * TRAMO);
 
           // Línea vertical: 0 % = todo óptica, 100 % = todo código
-          const corte = gsap.utils.clamp(0, 1, (avance - PASO_CAMBIO + CRUCE) / (2 * CRUCE));
+          const corte = gsap.utils.clamp(0, 1, (avance - (PASO_CAMBIO - 0.5)) / CRUCE);
           escenario.current.style.setProperty("--corte", `${(corte * 100).toFixed(2)}%`);
 
           // Línea de abajo: cada tramo se llena mientras su frase está en pantalla
-          rellenos.forEach((el, i) => {
+          rellenos.forEach((el, n) => {
+            const { paso: suPaso, orden, total } = HITOS[n];
             // La última frase solo tiene medio tramo de scroll
-            const largo = i === PASOS - 1 ? 0.5 : 1;
-            const lleno = gsap.utils.clamp(0, 1, (avance - i - 0.5) / largo);
+            const largo = suPaso === PASOS ? 0.5 : 1;
+            const frase = (avance - suPaso + 0.5) / largo; // 0 → 1 mientras dura la frase
+            const lleno = gsap.utils.clamp(0, 1, frase * total - orden);
             el.style.transform = `scaleX(${lleno.toFixed(3)})`;
           });
 
@@ -99,7 +106,7 @@ export default function Escena() {
   const siguiente = HISTORIA[visible];
 
   return (
-    <div ref={recorrido} className={styles.recorrido} style={{ "--pasos": PASOS, "--tramo": `${TRAMO * 100}vh` }}>
+    <div ref={recorrido} className={styles.recorrido} style={{ "--pasos": PASOS, "--hitos": HITOS.length, "--tramo": `${TRAMO * 100}vh` }}>
       {/* Marcas para que el HUD sepa en qué sección está */}
       <div className={styles.marcaPortada} data-seccion="listo" aria-hidden="true" />
       <div className={styles.marcaHistoria} data-seccion="historia" aria-hidden="true" />
@@ -150,8 +157,7 @@ export default function Escena() {
               key={frase}
               className={styles.frase}
               data-activa={visible === i + 1 || undefined}
-              data-cambio={i + 1 === PASO_CAMBIO || undefined}
-              data-larga={frase.length > 110 || undefined}
+              data-larga={frase.length > 100 || undefined}
             >
               {frase}
             </p>
@@ -165,17 +171,19 @@ export default function Escena() {
           )}
 
           <div className={styles.hitos} aria-hidden="true">
-            {HISTORIA.map(({ hito }, i) => (
+            {HITOS.map((hito) => (
               <div
-                key={hito}
+                key={hito.nombre}
                 className={styles.hito}
-                data-tech={i + 1 >= PASO_CAMBIO || undefined}
-                data-estado={paso === i + 1 ? "actual" : paso > i + 1 ? "hecho" : "pendiente"}
+                data-tech={hito.paso >= PASO_CAMBIO || undefined}
+                data-estado={
+                  paso === hito.paso ? "actual" : paso > hito.paso ? "hecho" : "pendiente"
+                }
               >
                 <span className={styles.riel}>
                   <span className={styles.relleno} data-relleno />
                 </span>
-                <span className={styles.nombreHito}>{hito}</span>
+                <span className={styles.nombreHito}>{hito.nombre}</span>
               </div>
             ))}
           </div>
