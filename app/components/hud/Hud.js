@@ -53,7 +53,7 @@ export default function Hud() {
   useGSAP(
     () => {
       ScrollTrigger.create({
-        start: () => window.innerHeight * 0.3,
+        start: () => window.innerHeight * 0.1,
         end: 999999, // activo hasta el final de la página
         onToggle: (self) => raiz.current.toggleAttribute("data-fuera-portada", self.isActive),
       });
