@@ -24,7 +24,7 @@ Antes de programar, Belén fue óptica-optometrista y terapeuta visual durante c
 
 - Todo empieza **desenfocado**, como mirar sin gafas.
 - El visitante **solo hace scroll**. Cada sección entra borrosa y se enfoca **en 3 saltos**, como cuando el óptico cambia el cristal del foróptero.
-- Un **contador de despliegue** sube de `build 0%` a `200 OK` a lo largo de la web e indica el progreso.
+- Un **contador de despliegue** sube de `build 0%` a `build 100%` a lo largo de la web e indica el progreso.
 - Al final, **`200 OK`: «Deploy completado»**.
 
 El contador de graduación (`−2.50` → `0.00`, «desenfocado» → «20/20») se quitó por decisión de Belén: la web es cada vez más tech. Lo óptico queda en la carta, la historia y las lentes. Evitar jerga óptica («foróptero») en los textos.
@@ -54,7 +54,7 @@ Resumen: el desenfoque es el lado óptico y el descifrado de letras es el lado d
 ### 3. HUD (lecturas en las esquinas)
 En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan la sección actual (`> historia_`, `> proyectos/eyevt_`…, que se descifra al cambiar), los enlaces y el build en una sola línea, sin barra ni borde (se probó y se descartó): el texto se desvanece en el fondo antes de llegar a ellos.
 - Arriba a la izquierda: log tipo terminal (`> hola, mundo`, `> cargando portfolio...`, `> listo_`).
-- Arriba a la derecha: `● build N%` en color neutro (en rojo parecería un build fallido) → `● 200 OK` en verde. El número cambia directamente, **sin descifrado**.
+- Arriba a la derecha: `● build N%`, de 0 a 100, siempre en gris (`--text-muted`) para que no destaque. El `200 OK` verde sale solo en Contacto. El número cambia directamente, **sin descifrado**.
 - Abajo a la izquierda: `MÁLAGA · 36.72°N 4.42°W` / `GET /api/belen ...` (la respuesta, `200 OK`, llega en Contacto).
 - Abajo a la derecha: `scroll ↓ para empezar` / coordenadas del cursor `x 000 · y 000`.
 - Los enlaces de contacto (email, GitHub y LinkedIn) están **siempre visibles** en la parte superior.
@@ -175,7 +175,8 @@ Estilo **historial de revisiones**: cada trabajo es una ficha con fecha, como la
 - **Formación:** CFGS Desarrollo de Aplicaciones Web · MEDAC Málaga · 2024 – 2026. Grado en Óptica y Optometría. Máster en Terapia Visual.
 
 ### 5 · Contacto (100 % · 200 OK)
-- HUD: `● 200 OK` en verde.
+- HUD: `● build 100%`.
+- `● 200 OK` en verde, encima del titular.
 - `DEPLOY COMPLETADO`
 - Titular grande: **¿Hablamos?**
 - belen_cera@hotmail.com · github.com/belencera · linkedin.com/in/belen-cera-blas

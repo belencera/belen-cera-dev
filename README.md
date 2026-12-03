@@ -8,7 +8,7 @@ Antes de programar fui óptica-optometrista y terapeuta visual durante cinco añ
 
 - Todo empieza **desenfocado**.
 - El visitante solo hace scroll. Cada sección entra borrosa y se enfoca.
-- Un **contador de despliegue** sube de `build 0%` a `200 OK` e indica el progreso.
+- Un **contador de despliegue** sube de `build 0%` a `build 100%` e indica el progreso.
 - Al final: **200 OK · deploy completado**.
 
 Al lado óptico se suma uno de programadora: un HUD tipo terminal, y textos que se **descifran** carácter a carácter al enfocarse.

@@ -23,7 +23,6 @@ export default function Hud() {
   const [seccion, setSeccion] = useState("listo");
 
   const progreso = Math.round(useProgreso());
-  const desplegado = progreso === 100;
 
   // Log de arranque: cada línea se descifra después de la anterior
   useGSAP(
@@ -119,14 +118,12 @@ export default function Hud() {
       </div>
 
       <div className={`${styles.esquina} ${styles.arribaDer}`} aria-hidden="true">
-        <p className={desplegado ? styles.verde : undefined}>
-          ● {desplegado ? "200 OK" : `build ${progreso}%`}
-        </p>
+        <p className={styles.secundario}>● build {progreso}%</p>
       </div>
 
       <div className={`${styles.esquina} ${styles.abajoIzq}`} aria-hidden="true">
         <p>MÁLAGA · 36.72°N 4.42°W</p>
-        {/* La respuesta, 200 OK, llega al final de la web */}
+        {/* La respuesta, 200 OK, llega en Contacto */}
         <p className={styles.secundario}>GET /api/belen ...</p>
       </div>
 

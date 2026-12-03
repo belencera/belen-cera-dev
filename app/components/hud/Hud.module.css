@@ -48,10 +48,6 @@
   color: var(--text-muted);
 }
 
-.verde {
-  color: var(--green);
-}
-
 /* Cursor de terminal parpadeando tras «> listo» */
 .cursor {
   animation: parpadeo 1s steps(1) infinite;
