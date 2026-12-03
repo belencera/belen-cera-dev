@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger, useGSAP } from "../motor/gsap";
 import { registrarBloque, actualizarBloque, eliminarBloque } from "../motor/graduacion";
 import { HISTORIA, PASO_CAMBIO, FONDO_OPTICA, FONDO_CODIGO } from "./textos";
 import portada from "../sections/Portada.module.css";
-import styles from "./Escena.module.css";
+import styles from "./MyHistory.module.css";
 
 const PASOS = HISTORIA.length; // paso 0 = portada; 1…PASOS = frases
 
@@ -28,7 +28,7 @@ const PAGINA_VERTICAL = "(max-width: 899.98px) and (prefers-reduced-motion: no-p
 
 const dosCifras = (n) => String(n).padStart(2, "0");
 
-export default function Escena() {
+export default function MyHistory() {
   const recorrido = useRef(null);
   const capaPortada = useRef(null);
   const capaHistoria = useRef(null);

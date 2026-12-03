@@ -57,6 +57,7 @@
   position: absolute;
   inset: 0 -2px 0 0;
   border-left: 1px solid var(--green);
+  opacity: 0.4;
   translate: calc(var(--corte) - 1px) 0; /* en 0 % y 100 % queda fuera de la pantalla */
 }
 
@@ -136,7 +137,7 @@
     display: block;
     padding: 0;
     pointer-events: none;
-    transform: translateY(100%); /* después la mueve Escena.js */
+    transform: translateY(100%); /* después la mueve MyHistory.js */
   }
 
   .contador {
