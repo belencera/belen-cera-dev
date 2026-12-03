@@ -196,6 +196,23 @@
   font-size: 20px;
 }
 
+/* Cursor de terminal tras «ver más...» */
+.cursor {
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
 .destino {
   font-size: 13px;
   color: var(--text-muted);

@@ -108,6 +108,9 @@ export default function Proyectos() {
             rel="noopener noreferrer"
           >
             ver más...
+            <span className={styles.cursor} aria-hidden="true">
+              _
+            </span>
             <span className="sr-only"> proyectos en GitHub (se abre en otra pestaña)</span>
           </a>
           <span className={styles.destino} aria-hidden="true">
