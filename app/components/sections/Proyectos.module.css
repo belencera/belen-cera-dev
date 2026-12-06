@@ -115,22 +115,6 @@
   background: var(--bg);
 }
 
-/* Por dentro: «A → B → C», en una línea tipo terminal */
-.pasos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  list-style: none;
-  font-family: var(--ff-mono);
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.pasos li + li::before {
-  content: "→ ";
-}
-
 .info {
   display: flex;
   flex-direction: column;

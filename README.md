@@ -13,7 +13,7 @@ Antes de programar fui óptica-optometrista y terapeuta visual durante cinco añ
 
 Al lado óptico se suma uno de programadora: un HUD tipo terminal, y textos que se **descifran** carácter a carácter al enfocarse.
 
-Los **proyectos** cuelgan de una línea, como las ramas de git: cada uno empieza con un «¿y si?» y enseña su demo, cómo funciona por dentro y sus enlaces.
+Los **proyectos** cuelgan de una línea, como las ramas de git: cada uno empieza con un «¿y si?» y enseña su demo y sus enlaces.
 
 ## Stack
 

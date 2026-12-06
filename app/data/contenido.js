@@ -8,17 +8,11 @@ export const proyectos = [
     progreso: 30,
     nombre: "EYEVT",
     ysi: "¿Y si pudiera construir la aplicación que a mí me hubiese gustado tener para usar con mis pacientes?",
-    titular: "EYEVT.",
+    titular: "EYEVT",
     texto:
       "Una app de ejercicios de entrenamiento visual, hecha por alguien que ha estado al otro lado de la consulta.",
     stack: ["React", "Next.js", "JavaScript", "Tailwind CSS", "Supabase", "Render"],
     hud: ["STATUS: en desarrollo", "REPO: privado"],
-    porDentro: [
-      "Next.js (interfaz y rutas)",
-      "Proxy de acceso (sesión, licencia y dispositivo)",
-      "Supabase (Auth + PostgreSQL)",
-      "Ejercicios",
-    ],
     // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
     video: {
       webm: "/videos/eyevt.webm",
@@ -31,37 +25,9 @@ export const proyectos = [
     notaEnlace: "Código privado. Te lo enseño en una entrevista.",
   },
   {
-    id: "on-demand-languages",
+    id: "interview-tracker",
     numero: "02",
     progreso: 40,
-    nombre: "ON DEMAND LANGUAGES",
-    ysi: "¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?",
-    titular: "TEST ON DEMAND LANGUAGES.",
-    texto:
-      "Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.",
-    stack: ["JavaScript", "Google Apps Script", "Google Sheets API"],
-    hud: ["STATUS: en producción"],
-    porDentro: [
-      "Respuesta del alumno",
-      "Apps Script",
-      "Google Sheets",
-      "PDF generado",
-      "Correo enviado",
-    ],
-    // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
-    video: {
-      webm: "/videos/on-demand.webm",
-      mp4: "/videos/on-demand.mp4",
-      poster: "/videos/on-demand.jpg",
-      descripcion:
-        "un alumno elige el test, se registra, responde las preguntas y ve su nivel al momento; después, el resultado pasa por Apps Script, Google Sheets, el PDF y el correo",
-    },
-    enlaces: [{ texto: "Ver la web", href: "https://www.ondemandlanguages.com/" }],
-  },
-  {
-    id: "interview-tracker",
-    numero: "03",
-    progreso: 50,
     nombre: "INTERVIEW TRACKER",
     ysi: "¿Y si, en lugar de buscar la herramienta perfecta para organizar mi búsqueda de empleo, la construyo yo?",
     titular: "INTERVIEW TRACKER",
@@ -69,7 +35,6 @@ export const proyectos = [
       "Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.",
     stack: ["React", "JavaScript", "CSS"],
     hud: ["STATUS: en producción · uso diario"],
-    porDentro: ["Componentes React", "Estado de la app", "Persistencia en localStorage"],
     // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
     video: {
       webm: "/videos/interview-tracker.webm",
@@ -82,6 +47,27 @@ export const proyectos = [
       { texto: "Demo", href: "https://interview-tracker-omega.vercel.app/" },
       { texto: "Código", href: "https://github.com/belencera/interview-tracker" },
     ],
+  },
+  {
+    id: "on-demand-languages",
+    numero: "03",
+    progreso: 50,
+    nombre: "ON DEMAND LANGUAGES",
+    ysi: "¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?",
+    titular: "TEST ON DEMAND LANGUAGES",
+    texto:
+      "Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.",
+    stack: ["JavaScript", "Google Apps Script", "Google Sheets API"],
+    hud: ["STATUS: en producción"],
+    // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
+    video: {
+      webm: "/videos/on-demand.webm",
+      mp4: "/videos/on-demand.mp4",
+      poster: "/videos/on-demand.jpg",
+      descripcion:
+        "un alumno elige el test, se registra, responde las preguntas y ve su nivel al momento; después, el resultado pasa por Apps Script, Google Sheets, el PDF y el correo",
+    },
+    enlaces: [{ texto: "Ver la web", href: "https://www.ondemandlanguages.com/" }],
   },
 ];
 

@@ -60,12 +60,6 @@ export default function Proyectos() {
                       </div>
                     )}
                   </div>
-
-                  <ol className={styles.pasos} aria-label={`Cómo funciona ${p.nombre} por dentro`}>
-                    {p.porDentro.map((paso) => (
-                      <li key={paso}>{paso}</li>
-                    ))}
-                  </ol>
                 </div>
 
                 <div className={styles.info}>

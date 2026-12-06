@@ -68,7 +68,8 @@ En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan
 Una rama de git es un «¿y si pruebo esto?». Las lentes y el «¿Mejor con la 1… o con la 2?» se quitaron por decisión de Belén: no recuperarlos.
 - Una **línea verde (el tronco)**, fija, recorre la sección a la izquierda. Cada «¿y si?» es un **nodo** (un cuadrado verde, como los de la línea de la historia).
 - **En vertical en todas las pantallas**, con scroll normal: proyectos uno debajo de otro.
-- Cada proyecto: ventana con la barra del nombre y el **vídeo-demo en 16:10**; debajo, **«por dentro»** en una línea tipo terminal (`A → B → C`); al lado, titular, texto, estado, stack y enlaces.
+- Cada proyecto: ventana con la barra del nombre y el **vídeo-demo en 16:10**; al lado, titular, texto, estado, stack y enlaces.
+- **«Por dentro»** (la línea `A → B → C` bajo el vídeo) se quitó por decisión de Belén: no recuperar.
 - **Movimiento:** solo el enfoque en 3 saltos del motor (cada proyecto sube el build) y el cursor `_` parpadeando tras «ver más...», como en una terminal (fijo con movimiento reducido).
 - **Descartado por decisión de Belén, por ser demasiado movimiento: no recuperar.** Una cámara en diagonal con la pantalla fija (justo después de la escena fija de la historia) y animar la línea (que se dibuje con el scroll, nodos que se encienden, rama a 45° hacia la ventana, nombre descifrado y pasos de «por dentro» encendiéndose).
 - El vídeo arranca cuando el proyecto termina de enfocarse.
@@ -121,7 +122,7 @@ Se enfoca **frase a frase** según el scroll. Solo la primera frase va en grande
 
 Cada proyecto sigue la misma estructura:
 1. **La pregunta «¿y si…?»**, en su nodo del tronco.
-2. **Ventana con el vídeo** y, debajo, «por dentro».
+2. **Ventana con el vídeo.**
 3. **Titular y texto.**
 4. **Estado**, stack y enlaces.
 
@@ -129,33 +130,28 @@ Al final de la sección, el nodo **«ver más...»** a github.com/belencera.
 
 #### ① EYEVT (30 %)
 - **¿Y si…?** *¿Y si pudiera construir la aplicación que a mí me hubiese gustado tener para usar con mis pacientes?*
-- **Titular:** EYEVT.
+- **Titular:** EYEVT
 - **Texto:** Una app de ejercicios de entrenamiento visual, hecha por alguien que ha estado al otro lado de la consulta.
 - **Stack:** React · Next.js · JavaScript · Tailwind CSS · Supabase · Render
 - **HUD:** `STATUS: en desarrollo` · `REPO: privado`
-- **Por dentro:** Next.js (interfaz y rutas) → proxy de acceso (sesión, licencia y dispositivo) → Supabase (Auth + PostgreSQL) → ejercicios.
 - **Enlace:** «Código privado. Te lo enseño en una entrevista.»
 
-#### ② On Demand Languages (40 %)
-- **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
-- **Titular:** TEST ON DEMAND LANGUAGES.
-- **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
-- **Stack:** JavaScript · Google Apps Script · Google Sheets API
-- **HUD:** `STATUS: en producción`
-- **Por dentro (el momento técnico estrella de la web):**
-  `Respuesta del alumno → Apps Script → Google Sheets → PDF generado → correo enviado`
-  Cada paso se ilumina en verde, como una terminal ejecutando un proceso.
-- **Enlace:** https://www.ondemandlanguages.com/
-
-#### ③ Interview Tracker (50 %)
+#### ② Interview Tracker (40 %)
 - **¿Y si…?** *¿Y si, en lugar de buscar la herramienta perfecta para organizar mi búsqueda de empleo, la construyo yo?*
 - **Titular:** INTERVIEW TRACKER
 - **Texto:** Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.
 - **Stack:** React · JavaScript · CSS
 - **HUD:** `STATUS: en producción · uso diario`
-- **Por dentro:** componentes React → estado de la app → persistencia en localStorage.
 - **Enlaces:** demo https://interview-tracker-omega.vercel.app/ · código https://github.com/belencera/interview-tracker
 - **Nada de chistes sobre buscar empleo.** La web habla desde la seguridad.
+
+#### ③ On Demand Languages (50 %)
+- **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
+- **Titular:** TEST ON DEMAND LANGUAGES
+- **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
+- **Stack:** JavaScript · Google Apps Script · Google Sheets API
+- **HUD:** `STATUS: en producción`
+- **Enlace:** https://www.ondemandlanguages.com/
 
 ### 3 · Stack (70 %)
 Una carta de Snellen hecha con tecnologías. Cada fila es un área (no un nivel de dominio):
@@ -300,7 +296,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
    1. Sistema de saltos de enfoque (el motor).
    2. Portada: carta, HUD, retícula y arranque tipo terminal.
    3. Historia, que se enfoca línea a línea.
-   4. Proyectos como ramas de git: tronco vertical con nodos, ventana para el vídeo, «por dentro» y «ver más...».
+   4. Proyectos como ramas de git: tronco vertical con nodos, ventana para el vídeo y «ver más...».
    5. Stack, experiencia y contacto.
 5. **Vídeos de los proyectos** (Playwright + Remotion).
 6. **Pulido:** móvil, reduced motion, rendimiento, modo claro, SEO y despliegue en Vercel.
