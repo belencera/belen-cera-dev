@@ -1,6 +1,7 @@
 import { proyectos, contacto } from "@/app/data/contenido";
 import EtiquetaSeccion from "../EtiquetaSeccion";
 import Enfoque from "../motor/Enfoque";
+import VideoDemo from "../VideoDemo";
 import styles from "./Proyectos.module.css";
 
 // Cada proyecto parte del progreso del anterior (el primero, del de la historia)
@@ -46,14 +47,18 @@ export default function Proyectos() {
                     <h3 id={`${p.id}-nombre`} className={styles.barra}>
                       {p.nombre}
                     </h3>
-                    {/* Hueco para el vídeo-demo (fase 5) */}
-                    <div
-                      className={styles.hueco}
-                      role="img"
-                      aria-label={`Demo de ${p.nombre} (próximamente)`}
-                    >
-                      <span aria-hidden="true">vídeo pendiente</span>
-                    </div>
+                    {p.video ? (
+                      <VideoDemo video={p.video} nombre={p.nombre} className={styles.video} />
+                    ) : (
+                      // Hueco mientras el proyecto no tiene vídeo
+                      <div
+                        className={styles.hueco}
+                        role="img"
+                        aria-label={`Demo de ${p.nombre} (próximamente)`}
+                      >
+                        <span aria-hidden="true">vídeo pendiente</span>
+                      </div>
+                    )}
                   </div>
 
                   <ol className={styles.pasos} aria-label={`Cómo funciona ${p.nombre} por dentro`}>

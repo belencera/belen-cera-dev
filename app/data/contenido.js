@@ -49,6 +49,14 @@ export const proyectos = [
     stack: ["React", "JavaScript", "CSS"],
     hud: ["STATUS: en producción · uso diario"],
     porDentro: ["Componentes React", "Estado de la app", "Persistencia en localStorage"],
+    // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
+    video: {
+      webm: "/videos/interview-tracker.webm",
+      mp4: "/videos/interview-tracker.mp4",
+      poster: "/videos/interview-tracker.jpg",
+      descripcion:
+        "se añade una candidatura, los contadores se actualizan y la búsqueda filtra la lista",
+    },
     enlaces: [
       { texto: "Demo", href: "https://interview-tracker-omega.vercel.app/" },
       { texto: "Código", href: "https://github.com/belencera/interview-tracker" },

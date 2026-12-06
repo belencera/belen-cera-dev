@@ -107,6 +107,14 @@
   color: var(--text-muted);
 }
 
+/* El vídeo ocupa el mismo hueco 16:10 */
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg);
+}
+
 /* Por dentro: «A → B → C», en una línea tipo terminal */
 .pasos {
   display: flex;
