@@ -1,7 +1,8 @@
-/* Reproductor propio: una línea de terminal bajo el vídeo, dentro de la ventana del proyecto */
+/* Reproductor propio: una línea de terminal superpuesta abajo del vídeo.
+   Solo se ve al pasar el ratón, al llegar con el teclado o en pausa:
+   así no tapa los rótulos que lleva el vídeo abajo a la izquierda. */
 .reproductor {
-  display: flex;
-  flex-direction: column;
+  position: relative;
 }
 
 .video {
@@ -9,15 +10,38 @@
 }
 
 .controles {
+  position: absolute;
+  inset: auto 0 0 0;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--grid);
+  padding: 40px 12px 8px;
+  /* Sombra del color del fondo (sin tinte), bastante opaca abajo: tiene que leerse también
+     sobre vídeos claros como el de On Demand */
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bg) 95%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 75%, transparent) 50%,
+    transparent 100%
+  );
   font-family: var(--ff-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: var(--text);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.reproductor:hover .controles,
+.reproductor:focus-within .controles,
+.reproductor[data-pausado="true"] .controles {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controles {
+    transition: none;
+  }
 }
 
 .boton {

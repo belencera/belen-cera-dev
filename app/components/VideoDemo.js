@@ -74,7 +74,8 @@ export default function VideoDemo({ video, nombre, className }) {
   const progreso = duracion ? (tiempo / duracion) * 100 : 0;
 
   return (
-    <div className={styles.reproductor}>
+    // data-pausado: en pausa los controles se quedan a la vista
+    <div className={styles.reproductor} data-pausado={!reproduciendo}>
       <video
         ref={ref}
         className={`${className ?? ""} ${styles.video}`}
