@@ -128,17 +128,17 @@ Cada proyecto sigue la misma estructura:
 Al final de la sección, el nodo **«ver más...»** a github.com/belencera.
 
 #### ① EYEVT (30 %)
-- **¿Y si…?** *¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?*
-- **Titular:** Aquí se juntan mis dos vidas.
-- **Texto:** Una app de ejercicios de terapia visual, hecha por alguien que ha estado al otro lado de la consulta.
-- **Stack:** React · Next.js · JavaScript · CSS
+- **¿Y si…?** *¿Y si pudiera construir la aplicación que a mí me hubiese gustado tener para usar con mis pacientes?*
+- **Titular:** EYEVT.
+- **Texto:** Una app de ejercicios de entrenamiento visual, hecha por alguien que ha estado al otro lado de la consulta.
+- **Stack:** React · Next.js · JavaScript · Tailwind CSS · Supabase · Render
 - **HUD:** `STATUS: en desarrollo` · `REPO: privado`
-- **Por dentro:** Next.js (interfaz y rutas) → backend propio de control de acceso → ejercicios.
+- **Por dentro:** Next.js (interfaz y rutas) → proxy de acceso (sesión, licencia y dispositivo) → Supabase (Auth + PostgreSQL) → ejercicios.
 - **Enlace:** «Código privado. Te lo enseño en una entrevista.»
 
 #### ② On Demand Languages (40 %)
 - **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
-- **Titular:** Un proyecto real, para alumnos reales.
+- **Titular:** TEST ON DEMAND LANGUAGES.
 - **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
 - **Stack:** JavaScript · Google Apps Script · Google Sheets API
 - **HUD:** `STATUS: en producción`
@@ -148,8 +148,8 @@ Al final de la sección, el nodo **«ver más...»** a github.com/belencera.
 - **Enlace:** https://www.ondemandlanguages.com/
 
 #### ③ Interview Tracker (50 %)
-- **¿Y si…?** *¿Y si, en vez de buscar la herramienta perfecta, la construyo yo?*
-- **Titular:** No necesitaba otra herramienta. Necesitaba la mía.
+- **¿Y si…?** *¿Y si, en lugar de buscar la herramienta perfecta para organizar mi búsqueda de empleo, la construyo yo?*
+- **Titular:** INTERVIEW TRACKER
 - **Texto:** Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.
 - **Stack:** React · JavaScript · CSS
 - **HUD:** `STATUS: en producción · uso diario`

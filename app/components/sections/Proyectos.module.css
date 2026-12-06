@@ -55,7 +55,7 @@
 
 .ysi {
   position: relative;
-  max-width: 34ch;
+  /* Todo el ancho del proyecto (vídeo + texto): las preguntas largas quedan en pocas líneas */
   margin-bottom: 40px;
   font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 500;

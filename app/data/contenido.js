@@ -7,13 +7,18 @@ export const proyectos = [
     numero: "01",
     progreso: 30,
     nombre: "EYEVT",
-    ysi: "¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?",
-    titular: "Aquí se juntan mis dos vidas.",
+    ysi: "¿Y si pudiera construir la aplicación que a mí me hubiese gustado tener para usar con mis pacientes?",
+    titular: "EYEVT.",
     texto:
-      "Una app de ejercicios de terapia visual, hecha por alguien que ha estado al otro lado de la consulta.",
-    stack: ["React", "Next.js", "JavaScript", "CSS"],
+      "Una app de ejercicios de entrenamiento visual, hecha por alguien que ha estado al otro lado de la consulta.",
+    stack: ["React", "Next.js", "JavaScript", "Tailwind CSS", "Supabase", "Render"],
     hud: ["STATUS: en desarrollo", "REPO: privado"],
-    porDentro: ["Next.js (interfaz y rutas)", "Backend propio de control de acceso", "Ejercicios"],
+    porDentro: [
+      "Next.js (interfaz y rutas)",
+      "Proxy de acceso (sesión, licencia y dispositivo)",
+      "Supabase (Auth + PostgreSQL)",
+      "Ejercicios",
+    ],
     // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
     video: {
       webm: "/videos/eyevt.webm",
@@ -31,7 +36,7 @@ export const proyectos = [
     progreso: 40,
     nombre: "ON DEMAND LANGUAGES",
     ysi: "¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?",
-    titular: "Un proyecto real, para alumnos reales.",
+    titular: "TEST ON DEMAND LANGUAGES.",
     texto:
       "Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.",
     stack: ["JavaScript", "Google Apps Script", "Google Sheets API"],
@@ -58,8 +63,8 @@ export const proyectos = [
     numero: "03",
     progreso: 50,
     nombre: "INTERVIEW TRACKER",
-    ysi: "¿Y si, en vez de buscar la herramienta perfecta, la construyo yo?",
-    titular: "No necesitaba otra herramienta. Necesitaba la mía.",
+    ysi: "¿Y si, en lugar de buscar la herramienta perfecta para organizar mi búsqueda de empleo, la construyo yo?",
+    titular: "INTERVIEW TRACKER",
     texto:
       "Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.",
     stack: ["React", "JavaScript", "CSS"],
