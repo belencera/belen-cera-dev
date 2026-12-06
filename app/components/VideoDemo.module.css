@@ -1,0 +1,88 @@
+/* Reproductor propio: una línea de terminal bajo el vídeo, dentro de la ventana del proyecto */
+.reproductor {
+  display: flex;
+  flex-direction: column;
+}
+
+.video {
+  cursor: pointer;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--grid);
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.boton {
+  flex: none;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.boton:hover {
+  color: var(--green);
+}
+
+.tiempo {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de progreso: línea fina (verde lo recorrido) y un cuadradito como los nodos del tronco */
+.progreso {
+  flex: 1;
+  min-width: 60px;
+  height: 14px; /* zona de clic más cómoda que la línea */
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.progreso::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(to right, var(--green) var(--progreso, 0%), var(--grid) var(--progreso, 0%));
+}
+
+.progreso::-moz-range-track {
+  height: 1px;
+  background: linear-gradient(to right, var(--green) var(--progreso, 0%), var(--grid) var(--progreso, 0%));
+}
+
+.progreso::-webkit-slider-thumb {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--green);
+  appearance: none;
+}
+
+.progreso::-moz-range-thumb {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 0;
+  background: var(--green);
+}
+
+/* En pantallas estrechas se esconde el tiempo para que quepa la barra */
+@media (max-width: 420px) {
+  .tiempo {
+    display: none;
+  }
+}
