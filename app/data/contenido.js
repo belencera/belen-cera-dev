@@ -14,6 +14,14 @@ export const proyectos = [
     stack: ["React", "Next.js", "JavaScript", "CSS"],
     hud: ["STATUS: en desarrollo", "REPO: privado"],
     porDentro: ["Next.js (interfaz y rutas)", "Backend propio de control de acceso", "Ejercicios"],
+    // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
+    video: {
+      webm: "/videos/eyevt.webm",
+      mp4: "/videos/eyevt.mp4",
+      poster: "/videos/eyevt.jpg",
+      descripcion:
+        "se elige un ejercicio del catálogo, se configura la Carta de Hart y se entrena con ella; después, Seguimientos, Vergencias y Parquetry",
+    },
     enlaces: [],
     notaEnlace: "Código privado. Te lo enseño en una entrevista.",
   },

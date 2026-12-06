@@ -275,6 +275,8 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
   4. Cierre: nombre del proyecto y stack (2 s).
 - Formato **MP4/WebM**, nunca GIF. `autoplay muted loop playsinline` + imagen `poster`.
 - Formato **16:10**, para que encaje en la ventana del proyecto.
+- **Hechos** en el proyecto aparte `Desktop\belen-cera-videos` (grabación con Playwright + montaje con Remotion; ver su `package.json`: `grabar:*` y `render:*`). En la web van en `public/videos/` y arrancan cuando el proyecto queda nítido (`VideoDemo` + evento `enfoque` del motor).
+- EYEVT dura ~52 s (enseña Carta de Hart, Seguimientos, Vergencias y Parquetry): más largo que el guion, por decisión de Belén. On Demand termina con el bloque «por dentro»; Interview Tracker y EYEVT no lo llevan.
 
 ---
 
@@ -309,7 +311,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Textos cerrados
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
 - [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, 4.3 Historia y 4.4 Proyectos; el cursor queda para más adelante) ← **siguiente: 4.5 Stack, experiencia y contacto**
-- [ ] Fase 5 · Vídeos
+- [x] Fase 5 · Vídeos (Interview Tracker, On Demand Languages y EYEVT, en 16:10, MP4 + WebM + póster)
 - [ ] Fase 6 · Pulido y despliegue
 
 ### Pendiente de decidir
