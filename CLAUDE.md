@@ -68,7 +68,7 @@ En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan
 Una rama de git es un «¿y si pruebo esto?». Las lentes y el «¿Mejor con la 1… o con la 2?» se quitaron por decisión de Belén: no recuperarlos.
 - Una **línea verde (el tronco)**, fija, recorre la sección a la izquierda. Cada «¿y si?» es un **nodo** (un cuadrado verde, como los de la línea de la historia).
 - **En vertical en todas las pantallas**, con scroll normal: proyectos uno debajo de otro.
-- Cada proyecto: ventana con la barra del nombre y el **vídeo-demo en 16:10**; al lado, titular, texto, estado, stack y enlaces.
+- Cada proyecto: el **vídeo-demo en 16:10** dentro de un borde fino, sin barra con el nombre encima (se quitó por decisión de Belén); al lado, titular (es el título del proyecto, `h3`), texto, estado, stack y enlaces.
 - **«Por dentro»** (la línea `A → B → C` bajo el vídeo) se quitó por decisión de Belén: no recuperar.
 - **Movimiento:** solo el enfoque en 3 saltos del motor (cada proyecto sube el build) y el cursor `_` parpadeando tras «ver más...», como en una terminal (fijo con movimiento reducido).
 - **Descartado por decisión de Belén, por ser demasiado movimiento: no recuperar.** Una cámara en diagonal con la pantalla fija (justo después de la escena fija de la historia) y animar la línea (que se dibuje con el scroll, nodos que se encienden, rama a 45° hacia la ventana, nombre descifrado y pasos de «por dentro» encendiéndose).
@@ -148,7 +148,7 @@ Al final de la sección, el nodo **«ver más...»** a github.com/belencera.
 #### ③ On Demand Languages (50 %)
 - **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
 - **Titular:** TEST ON DEMAND LANGUAGES
-- **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
+- **Texto:** Web y test de nivel online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
 - **Stack:** JavaScript · Google Apps Script · Google Sheets API
 - **HUD:** `STATUS: en producción`
 - **Enlace:** https://www.ondemandlanguages.com/

@@ -44,9 +44,6 @@ export default function Proyectos() {
               <div className={styles.rama}>
                 <div className={styles.demo}>
                   <div className={styles.ventana}>
-                    <h3 id={`${p.id}-nombre`} className={styles.barra}>
-                      {p.nombre}
-                    </h3>
                     {p.video ? (
                       <VideoDemo video={p.video} nombre={p.nombre} className={styles.video} />
                     ) : (
@@ -63,7 +60,10 @@ export default function Proyectos() {
                 </div>
 
                 <div className={styles.info}>
-                  <p className={styles.titular}>{p.titular}</p>
+                  {/* El titular es el título del proyecto (el article se etiqueta con él) */}
+                  <h3 id={`${p.id}-nombre`} className={styles.titular}>
+                    {p.titular}
+                  </h3>
                   <p className={styles.texto}>{p.texto}</p>
 
                   <ul className={styles.estado} aria-label="Estado">

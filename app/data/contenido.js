@@ -56,7 +56,7 @@ export const proyectos = [
     ysi: "¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?",
     titular: "TEST ON DEMAND LANGUAGES",
     texto:
-      "Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.",
+      "Web y test de nivel online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.",
     stack: ["JavaScript", "Google Apps Script", "Google Sheets API"],
     hud: ["STATUS: en producción"],
     // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
