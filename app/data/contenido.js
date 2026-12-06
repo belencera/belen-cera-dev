@@ -35,6 +35,14 @@ export const proyectos = [
       "PDF generado",
       "Correo enviado",
     ],
+    // Vídeo-demo 16:10 (hecho con Playwright + Remotion en belen-cera-videos)
+    video: {
+      webm: "/videos/on-demand.webm",
+      mp4: "/videos/on-demand.mp4",
+      poster: "/videos/on-demand.jpg",
+      descripcion:
+        "un alumno elige el test, se registra, responde las preguntas y ve su nivel al momento; después, el resultado pasa por Apps Script, Google Sheets, el PDF y el correo",
+    },
     enlaces: [{ texto: "Ver la web", href: "https://www.ondemandlanguages.com/" }],
   },
   {

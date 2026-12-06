@@ -1,4 +1,4 @@
-# Portfolio de Belén Cera · «Graduando la vista»
+# Portfolio de Belén Cera 
 
 Web personal de presentación de **Belén Cera Blas**, desarrolladora Full Stack en Málaga.
 Público principal: reclutadores y equipos técnicos. También cualquier persona que llegue desde GitHub o LinkedIn.
