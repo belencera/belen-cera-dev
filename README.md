@@ -4,14 +4,14 @@
 
 [![Carta de Snellen con el nombre Belén Cera y el rol Full Stack Developer](https://belen-cera-dev.vercel.app/opengraph-image)](https://belen-cera-dev.vercel.app)
 
-Antes de programar fui optometrista y terapeuta visual durante cinco años. Esta web convierte esa historia en la experiencia: visitarla es como una revisión en el oculista.
+Antes de programar fui optometrista y terapeuta visual durante cinco años. Esta web convierte esa historia en la experiencia.
 
 ---
 
 ## El concepto
 
 - Todo empieza **desenfocado**.
-- El visitante solo hace scroll. Cada sección entra borrosa y se enfoca **en 3 saltos**, como cuando cambian el cristal en una revisión.
+- Cada sección entra borrosa y se enfoca **en 3 saltos**, como cuando cambian el cristal en una revisión.
 - Un **contador de despliegue** sube de `build 0%` a `build 100%` e indica el progreso.
 - Al final: **200 OK · deploy completado**.
 
