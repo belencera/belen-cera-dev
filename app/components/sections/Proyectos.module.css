@@ -55,7 +55,7 @@
 
 .ysi {
   position: relative;
-  max-width: 34ch;
+  /* Todo el ancho del proyecto (vídeo + texto): las preguntas largas quedan en pocas líneas */
   margin-bottom: 40px;
   font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 500;
@@ -71,7 +71,7 @@
 
 @media (min-width: 900px) {
   .rama {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 48px;
     align-items: start;
   }
@@ -83,19 +83,10 @@
   gap: 16px;
 }
 
-/* Ventana de la demo: barra con el nombre y hueco 16:10 para el vídeo */
+/* Ventana de la demo: solo el borde y el hueco 16:10 para el vídeo (sin barra con el nombre) */
 .ventana {
   border: 1px solid var(--grid);
   background: var(--surface);
-}
-
-.barra {
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--grid);
-  font-family: var(--ff-mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
 }
 
 .hueco {
@@ -107,20 +98,12 @@
   color: var(--text-muted);
 }
 
-/* Por dentro: «A → B → C», en una línea tipo terminal */
-.pasos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  list-style: none;
-  font-family: var(--ff-mono);
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.pasos li + li::before {
-  content: "→ ";
+/* El vídeo ocupa el mismo hueco 16:10 */
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--bg);
 }
 
 .info {
@@ -131,6 +114,7 @@
 
 .titular {
   font-family: var(--ff-display);
+  font-weight: 400; /* es un h3: sin esto el navegador fingiría una negrita que Optician Sans no tiene */
   font-size: clamp(28px, 3.6vw, 48px);
   line-height: 1.1;
   text-transform: uppercase;

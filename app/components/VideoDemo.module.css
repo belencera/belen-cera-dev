@@ -1,0 +1,112 @@
+/* Reproductor propio: una línea de terminal superpuesta abajo del vídeo.
+   Solo se ve al pasar el ratón, al llegar con el teclado o en pausa:
+   así no tapa los rótulos que lleva el vídeo abajo a la izquierda. */
+.reproductor {
+  position: relative;
+}
+
+.video {
+  cursor: pointer;
+}
+
+.controles {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 12px 8px;
+  /* Sombra del color del fondo (sin tinte), bastante opaca abajo: tiene que leerse también
+     sobre vídeos claros como el de On Demand */
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bg) 95%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 75%, transparent) 50%,
+    transparent 100%
+  );
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.reproductor:hover .controles,
+.reproductor:focus-within .controles,
+.reproductor[data-pausado="true"] .controles {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controles {
+    transition: none;
+  }
+}
+
+.boton {
+  flex: none;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.boton:hover {
+  color: var(--green);
+}
+
+.tiempo {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de progreso: línea fina (verde lo recorrido) y un cuadradito como los nodos del tronco */
+.progreso {
+  flex: 1;
+  min-width: 60px;
+  height: 14px; /* zona de clic más cómoda que la línea */
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.progreso::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(to right, var(--green) var(--progreso, 0%), var(--grid) var(--progreso, 0%));
+}
+
+.progreso::-moz-range-track {
+  height: 1px;
+  background: linear-gradient(to right, var(--green) var(--progreso, 0%), var(--grid) var(--progreso, 0%));
+}
+
+.progreso::-webkit-slider-thumb {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--green);
+  appearance: none;
+}
+
+.progreso::-moz-range-thumb {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 0;
+  background: var(--green);
+}
+
+/* En pantallas estrechas se esconde el tiempo para que quepa la barra */
+@media (max-width: 420px) {
+  .tiempo {
+    display: none;
+  }
+}

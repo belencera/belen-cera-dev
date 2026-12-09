@@ -1,4 +1,4 @@
-# Portfolio de Belén Cera · «Graduando la vista»
+# Portfolio de Belén Cera 
 
 Web personal de presentación de **Belén Cera Blas**, desarrolladora Full Stack en Málaga.
 Público principal: reclutadores y equipos técnicos. También cualquier persona que llegue desde GitHub o LinkedIn.
@@ -68,7 +68,8 @@ En tipografía mono y pequeño. **Completo solo en la portada**; al bajar quedan
 Una rama de git es un «¿y si pruebo esto?». Las lentes y el «¿Mejor con la 1… o con la 2?» se quitaron por decisión de Belén: no recuperarlos.
 - Una **línea verde (el tronco)**, fija, recorre la sección a la izquierda. Cada «¿y si?» es un **nodo** (un cuadrado verde, como los de la línea de la historia).
 - **En vertical en todas las pantallas**, con scroll normal: proyectos uno debajo de otro.
-- Cada proyecto: ventana con la barra del nombre y el **vídeo-demo en 16:10**; debajo, **«por dentro»** en una línea tipo terminal (`A → B → C`); al lado, titular, texto, estado, stack y enlaces.
+- Cada proyecto: el **vídeo-demo en 16:10** dentro de un borde fino, sin barra con el nombre encima (se quitó por decisión de Belén); al lado, titular (es el título del proyecto, `h3`), texto, estado, stack y enlaces.
+- **«Por dentro»** (la línea `A → B → C` bajo el vídeo) se quitó por decisión de Belén: no recuperar.
 - **Movimiento:** solo el enfoque en 3 saltos del motor (cada proyecto sube el build) y el cursor `_` parpadeando tras «ver más...», como en una terminal (fijo con movimiento reducido).
 - **Descartado por decisión de Belén, por ser demasiado movimiento: no recuperar.** Una cámara en diagonal con la pantalla fija (justo después de la escena fija de la historia) y animar la línea (que se dibuje con el scroll, nodos que se encienden, rama a 45° hacia la ventana, nombre descifrado y pasos de «por dentro» encendiéndose).
 - El vídeo arranca cuando el proyecto termina de enfocarse.
@@ -121,41 +122,36 @@ Se enfoca **frase a frase** según el scroll. Solo la primera frase va en grande
 
 Cada proyecto sigue la misma estructura:
 1. **La pregunta «¿y si…?»**, en su nodo del tronco.
-2. **Ventana con el vídeo** y, debajo, «por dentro».
+2. **Ventana con el vídeo.**
 3. **Titular y texto.**
 4. **Estado**, stack y enlaces.
 
 Al final de la sección, el nodo **«ver más...»** a github.com/belencera.
 
 #### ① EYEVT (30 %)
-- **¿Y si…?** *¿Y si pudiera construir yo misma la herramienta que usaba con mis pacientes?*
-- **Titular:** Aquí se juntan mis dos vidas.
-- **Texto:** Una app de ejercicios de terapia visual, hecha por alguien que ha estado al otro lado de la consulta.
-- **Stack:** React · Next.js · JavaScript · CSS
+- **¿Y si…?** *¿Y si pudiera construir la aplicación que a mí me hubiese gustado tener para usar con mis pacientes?*
+- **Titular:** EYEVT
+- **Texto:** Una app de ejercicios de entrenamiento visual, hecha por alguien que ha estado al otro lado de la consulta.
+- **Stack:** React · Next.js · JavaScript · Tailwind CSS · Supabase · Render
 - **HUD:** `STATUS: en desarrollo` · `REPO: privado`
-- **Por dentro:** Next.js (interfaz y rutas) → backend propio de control de acceso → ejercicios.
 - **Enlace:** «Código privado. Te lo enseño en una entrevista.»
 
-#### ② On Demand Languages (40 %)
-- **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
-- **Titular:** Un proyecto real, para alumnos reales.
-- **Texto:** Web y test de nivel de inglés online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
-- **Stack:** JavaScript · Google Apps Script · Google Sheets API
-- **HUD:** `STATUS: en producción`
-- **Por dentro (el momento técnico estrella de la web):**
-  `Respuesta del alumno → Apps Script → Google Sheets → PDF generado → correo enviado`
-  Cada paso se ilumina en verde, como una terminal ejecutando un proceso.
-- **Enlace:** https://www.ondemandlanguages.com/
-
-#### ③ Interview Tracker (50 %)
-- **¿Y si…?** *¿Y si, en vez de buscar la herramienta perfecta, la construyo yo?*
-- **Titular:** No necesitaba otra herramienta. Necesitaba la mía.
+#### ② Interview Tracker (40 %)
+- **¿Y si…?** *¿Y si, en lugar de buscar la herramienta perfecta para organizar mi búsqueda de empleo, la construyo yo?*
+- **Titular:** INTERVIEW TRACKER
 - **Texto:** Ofertas, entrevistas, fechas y notas repartidas en mil sitios. La solución fue construir una app para tenerlo todo bajo control, y hoy la uso a diario.
 - **Stack:** React · JavaScript · CSS
 - **HUD:** `STATUS: en producción · uso diario`
-- **Por dentro:** componentes React → estado de la app → persistencia en localStorage.
 - **Enlaces:** demo https://interview-tracker-omega.vercel.app/ · código https://github.com/belencera/interview-tracker
 - **Nada de chistes sobre buscar empleo.** La web habla desde la seguridad.
+
+#### ③ On Demand Languages (50 %)
+- **¿Y si…?** *¿Y si un test de nivel se corrigiera, generara el informe y lo enviara solo?*
+- **Titular:** TEST ON DEMAND LANGUAGES
+- **Texto:** Web y test de nivel online para una academia de idiomas. Todo funciona solo, desde el primer clic hasta el correo final. En producción y con alumnos reales.
+- **Stack:** JavaScript · Google Apps Script · Google Sheets API
+- **HUD:** `STATUS: en producción`
+- **Enlace:** https://www.ondemandlanguages.com/
 
 ### 3 · Stack (70 %)
 Una carta de Snellen hecha con tecnologías. Cada fila es un área (no un nivel de dominio):
@@ -275,6 +271,8 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
   4. Cierre: nombre del proyecto y stack (2 s).
 - Formato **MP4/WebM**, nunca GIF. `autoplay muted loop playsinline` + imagen `poster`.
 - Formato **16:10**, para que encaje en la ventana del proyecto.
+- **Hechos** en el proyecto aparte `Desktop\belen-cera-videos` (grabación con Playwright + montaje con Remotion; ver su `package.json`: `grabar:*` y `render:*`). En la web van en `public/videos/` y arrancan cuando el proyecto queda nítido (`VideoDemo` + evento `enfoque` del motor).
+- EYEVT dura ~52 s (enseña Carta de Hart, Seguimientos, Vergencias y Parquetry): más largo que el guion, por decisión de Belén. On Demand termina con el bloque «por dentro»; Interview Tracker y EYEVT no lo llevan.
 
 ---
 
@@ -298,7 +296,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
    1. Sistema de saltos de enfoque (el motor).
    2. Portada: carta, HUD, retícula y arranque tipo terminal.
    3. Historia, que se enfoca línea a línea.
-   4. Proyectos como ramas de git: tronco vertical con nodos, ventana para el vídeo, «por dentro» y «ver más...».
+   4. Proyectos como ramas de git: tronco vertical con nodos, ventana para el vídeo y «ver más...».
    5. Stack, experiencia y contacto.
 5. **Vídeos de los proyectos** (Playwright + Remotion).
 6. **Pulido:** móvil, reduced motion, rendimiento, modo claro, SEO y despliegue en Vercel.
@@ -309,7 +307,7 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Textos cerrados
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
 - [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, 4.3 Historia y 4.4 Proyectos; el cursor queda para más adelante) ← **siguiente: 4.5 Stack, experiencia y contacto**
-- [ ] Fase 5 · Vídeos
+- [x] Fase 5 · Vídeos (Interview Tracker, On Demand Languages y EYEVT, en 16:10, MP4 + WebM + póster)
 - [ ] Fase 6 · Pulido y despliegue
 
 ### Pendiente de decidir
