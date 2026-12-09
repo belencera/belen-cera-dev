@@ -7,7 +7,7 @@ import styles from "./Portada.module.css";
 
 // Optician Sans no tiene < >: la carta se descifra solo con caracteres que sí tiene
 const CARACTERES_CARTA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_";
-const FILAS = ["B", "ELÉN", "CERA"];
+const FILAS = ["BC", "BELÉN", "CERA"];
 const CLASES = [styles.fila1, styles.fila2, styles.fila3];
 
 // Blur tras cada línea del log de arranque (el inicial, 9px, está en el CSS)

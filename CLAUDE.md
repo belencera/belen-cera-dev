@@ -90,11 +90,12 @@ Progreso del build al completar cada sección, entre paréntesis.
 ### 0 · Portada (0 %)
 Carta de Snellen a pantalla completa:
 ```
-B
-E L É N
+B C
+B E L É N
 C E R A
 > FULL_STACK_DEVELOPER
 ```
+- Primero el monograma `BC` (el mismo del favicon) y después el nombre entero. Antes era `B / ELÉN / CERA`, pero el nombre no se leía de corrido; se probaron `B / BELÉN / CERA` (la B se repetía) y `B / BC / BELÉN / CERA` (el nombre quedaba pequeño) y Belén eligió `BC / BELÉN / CERA`.
 - Las tres primeras líneas empiezan desenfocadas y **se enfocan solas al cargar, sin scroll**: un salto por cada línea del log de arranque (unos 2-3 segundos en total). Es la única sección que no depende del scroll.
 - **La última línea (`> FULL_STACK_DEVELOPER`) está nítida desde el principio**, en verde. En el oculista siempre hay una línea que sí lees, y así nadie piensa que la web no ha cargado.
 - HUD completo y log de arranque tipo terminal.
@@ -308,9 +309,10 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
 - [x] Fase 4 · Construir por piezas (4.1 motor, 4.2 portada y HUD, 4.3 Historia, 4.4 Proyectos y 4.5 Stack, experiencia y contacto; el cursor queda para más adelante)
 - [x] Fase 5 · Vídeos (Interview Tracker, On Demand Languages y EYEVT, en 16:10, MP4 + WebM + póster)
-- [ ] Fase 6 · Pulido y despliegue ← **siguiente: despliegue en Vercel** (el diseño está aprobado por Belén)
+- [ ] Fase 6 · Pulido y despliegue ← **siguiente: dominio propio** (el diseño está aprobado por Belén)
   - [x] SEO: title, description, Open Graph con imagen generada de la portada (`app/opengraph-image.js`), favicon «BC» (`app/icon.js`, `app/apple-icon.js`), robots, sitemap y JSON-LD `Person`. La URL sale de `app/data/sitio.js` (en Vercel toma sola el dominio de producción)
-  - [ ] Despliegue en Vercel (primero en `belen-cera-dev.vercel.app`, después dominio propio)
+  - [x] Despliegue en Vercel: https://belen-cera-dev.vercel.app (cada push a `main` se publica solo)
+  - [ ] Dominio propio (en Vercel, Settings → Domains; después, Redeploy y cambiar las URL del README)
   - [ ] Móvil
   - [ ] Movimiento reducido (revisar la web entera)
   - [ ] Rendimiento (blur, 60 fps, Lighthouse > 90)
@@ -319,7 +321,6 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 
 ### Pendiente de decidir
 - Desenfoque después de la historia: dejarlo como está (de momento), cambiarlo por descifrado o usarlo solo en los proyectos.
-- Cómo hacer que el nombre se lea mejor en la carta de la portada (`BC / BELÉN / CERA` se probó y se descartó).
 - Sonido sí o no.
 - Qué cursor usar (probados y sin decidir: retícula, punto y bloque de terminal). De momento, el del sistema.
 - Si usamos el parpadeo como transición y en qué momentos.

@@ -56,8 +56,8 @@ export default async function Image() {
         <div style={{ ...hud, top: 40, right: 48 }}>● build 0%</div>
         <div style={{ ...hud, bottom: 40, left: 48 }}>MÁLAGA · 36.72°N 4.42°W</div>
 
-        <div style={fila(168)}>B</div>
-        <div style={fila(92)}>ELÉN</div>
+        <div style={fila(168)}>BC</div>
+        <div style={fila(92)}>BELÉN</div>
         <div style={fila(62)}>CERA</div>
         <div
           style={{
