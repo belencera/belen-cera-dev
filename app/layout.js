@@ -1,6 +1,8 @@
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import ScrollSuave from "./components/motor/ScrollSuave";
+import { URL_SITIO, TITULO, DESCRIPCION } from "./data/sitio";
+import { contacto } from "./data/contenido";
 import "./globals.css";
 
 // Optician Sans: carta de Snellen y titulares. Licencia OFL 1.1 (app/fonts/OpticianSans-LICENSE.md).
@@ -26,10 +28,31 @@ const plexSans = IBM_Plex_Sans({
   display: "swap",
 });
 
+// La imagen de Open Graph la añade Next solo, desde app/opengraph-image.js,
+// y el icono, desde app/icon.js.
 export const metadata = {
-  title: "Belén Cera · Full Stack Developer",
-  description:
-    "Portfolio de Belén Cera Blas, desarrolladora Full Stack en Málaga. Antes óptica-optometrista; ahora construyo webs, APIs y automatizaciones.",
+  metadataBase: new URL(URL_SITIO),
+  title: TITULO,
+  description: DESCRIPCION,
+  authors: [{ name: "Belén Cera Blas", url: contacto.github.href }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    url: "/",
+    siteName: "Belén Cera",
+    title: TITULO,
+    description: DESCRIPCION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITULO,
+    description: DESCRIPCION,
+  },
+};
+
+export const viewport = {
+  themeColor: "#0e0f0e",
 };
 
 export default function RootLayout({ children }) {

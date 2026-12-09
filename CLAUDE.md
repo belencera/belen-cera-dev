@@ -306,9 +306,16 @@ Fondo: cuadrícula muy sutil (líneas de 1px cada 40px en `--grid-line`), como p
 - [x] Concepto cerrado
 - [x] Textos cerrados
 - [x] Fase 3 · Montar el proyecto (Next.js 16, fuentes, variables CSS y secciones con textos reales)
-- [ ] Fase 4 · Construir por piezas (hechas: 4.1 motor, 4.2 portada y HUD, 4.3 Historia y 4.4 Proyectos; el cursor queda para más adelante) ← **siguiente: 4.5 Stack, experiencia y contacto**
+- [x] Fase 4 · Construir por piezas (4.1 motor, 4.2 portada y HUD, 4.3 Historia, 4.4 Proyectos y 4.5 Stack, experiencia y contacto; el cursor queda para más adelante)
 - [x] Fase 5 · Vídeos (Interview Tracker, On Demand Languages y EYEVT, en 16:10, MP4 + WebM + póster)
-- [ ] Fase 6 · Pulido y despliegue
+- [ ] Fase 6 · Pulido y despliegue ← **siguiente: despliegue en Vercel** (el diseño está aprobado por Belén)
+  - [x] SEO: title, description, Open Graph con imagen generada de la portada (`app/opengraph-image.js`), favicon «BC» (`app/icon.js`, `app/apple-icon.js`), robots, sitemap y JSON-LD `Person`. La URL sale de `app/data/sitio.js` (en Vercel toma sola el dominio de producción)
+  - [ ] Despliegue en Vercel (primero en `belen-cera-dev.vercel.app`, después dominio propio)
+  - [ ] Móvil
+  - [ ] Movimiento reducido (revisar la web entera)
+  - [ ] Rendimiento (blur, 60 fps, Lighthouse > 90)
+  - [ ] Accesibilidad (contraste en desenfocado, teclado)
+  - [ ] Modo claro
 
 ### Pendiente de decidir
 - Desenfoque después de la historia: dejarlo como está (de momento), cambiarlo por descifrado o usarlo solo en los proyectos.
