@@ -14,4 +14,4 @@ export const URL_SITIO =
 export const TITULO = "Belén Cera · Full Stack Developer";
 
 export const DESCRIPCION =
-  "Portfolio de Belén Cera Blas, desarrolladora Full Stack en Málaga. Antes óptica-optometrista; ahora construyo webs, APIs y automatizaciones.";
+  "Portfolio de Belén Cera Blas, desarrolladora Full Stack en Málaga.";
